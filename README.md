@@ -45,21 +45,57 @@ Giá món và thực đơn là của chủ quán, nằm trong dữ liệu chứ 
 
 ---
 
-## 2. Chạy project trong Unity
+## 2. Mở project trong Unity
 
-**Cần có:** Unity `6000.6.0f1` (xem `ProjectSettings/ProjectVersion.txt`) và Git LFS.
+### Cần cài trước
+
+| Thứ cần có | Ghi chú |
+|---|---|
+| [Unity Hub](https://unity.com/download) | |
+| Unity **`6000.6.0f1`** | Cài đúng bản này trong Unity Hub (tab Installs, hoặc mục Archive trên trang Unity). Bản khác có thể làm hỏng scene và cài đặt. Phiên bản ghi trong `ProjectSettings/ProjectVersion.txt`. |
+| [Git](https://git-scm.com) và [Git LFS](https://git-lfs.com) | Texture và ánh sáng nằm trên LFS. Thiếu LFS thì game mở được nhưng mất texture. |
+
+### Lần đầu tải về
 
 ```bash
+git lfs install                 # chỉ cần chạy một lần trên mỗi máy
 git clone https://github.com/2312741-sudo/game.git
 cd game
 git lfs pull
 ```
 
-1. Mở thư mục bằng Unity Hub, chờ nhập xong tài nguyên.
-2. `TramChanhProjectSetup` tự chạy lần đầu: tạo các layer vật lý, không gian màu tuyến tính và asset URP (trong `Assets/TramChanh/Settings/Rendering/`). Chạy lại bằng **Tram Chanh ▸ Setup ▸ Apply Project Settings**.
-3. Mở cảnh `Assets/TramChanh/Scenes/Gameplay/SCN_TramChanh_Main.unity` rồi bấm Play. Màn hình tiêu đề hiện ra, bấm **Chơi**.
+1. Mở **Unity Hub**, bấm **Add ▸ Add project from disk** rồi chọn thư mục `game` vừa clone về.
+2. Mở project. Lần đầu, Unity nhập tài nguyên mất vài phút: cứ để chạy hết, đừng tắt giữa chừng.
+3. Trong cửa sổ **Project**, mở cảnh **`Assets/TramChanh/Scenes/Gameplay/SCN_TramChanh_Main.unity`**.
+   Lần đầu Unity thường mở một cảnh trống (Untitled), nên phải tự mở cảnh này.
+4. Bấm **Play**. Màn hình tiêu đề hiện ra, bấm **Chơi**.
 
-**Lưu ý:** các file cấu hình URP và `ProjectSettings/` không được git theo dõi vì Unity tự sinh ra ở máy mỗi người. Vì vậy muốn gửi game cho người không dùng Unity, hãy gửi **bản build** chứ không gửi repo.
+Toàn bộ `ProjectSettings/` (URP, tag, layer, Build Settings) và asset URP trong `Assets/TramChanh/Settings/Rendering/` đều đã có trên repo. Ai clone về cũng có cài đặt giống nhau. `TramChanhProjectSetup` sẽ tự kiểm tra lại cài đặt khi mở project. Nếu cần chạy lại: **Tram Chanh ▸ Setup ▸ Apply Project Settings**.
+
+### Cập nhật lên bản mới nhất
+
+Đóng Unity trước, rồi chạy:
+
+```bash
+git pull
+git lfs pull
+```
+
+Sau đó mở lại project trong Unity Hub.
+
+### Mở ra không giống bản của người khác?
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Vật thể **màu hồng**, ánh sáng sai | Đóng Unity, xoá thư mục `Library/` trong project, rồi mở lại. Unity sẽ nhập lại từ đầu. |
+| Cảnh trống, không có gì | Chưa mở cảnh chính, xem bước 3 ở trên. |
+| Texture trắng hoặc xám, file `.png` hay `.exr` chỉ nặng vài trăm byte | Chưa tải LFS: chạy `git lfs install` rồi `git lfs pull`. |
+| Unity hỏi nâng cấp hoặc hạ phiên bản | Bạn đang dùng sai bản Unity. Cài đúng `6000.6.0f1`. |
+| Thiếu tính năng mà người kia đã thấy | Người kia chưa push, hoặc bạn chưa pull. So sánh bằng `git log -1 --oneline` ở hai máy. |
+
+**Với người làm project:** cái gì mình thấy trong Unity mà chưa commit và push thì người khác sẽ không thấy. Kiểm tra bằng `git status` trước khi nhờ bạn chơi thử. Không commit dòng `com.coplaydev.unity-mcp` trong `Packages/manifest.json`, vì dòng này trỏ tới một thư mục chỉ có trên máy cá nhân.
+
+Muốn gửi game cho người **không dùng Unity**, hãy gửi bản build (xem dưới) chứ không gửi repo.
 
 ### Build cho người chơi
 
