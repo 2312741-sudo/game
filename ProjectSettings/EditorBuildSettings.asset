@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/TramChanh/Scenes/Gameplay/SCN_TramChanh_Main.unity
+    guid: 9e12a32b22274112b52bfc061c15b7c8
   m_configObjects: {}
