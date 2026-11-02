@@ -941,7 +941,7 @@ namespace TramChanh.App
                 {
                     _noStockWhy.TryGetValue(id, out string why);
                     _noStockWhy.Remove(id);
-                    _prompt?.ShowNotice("Hết " + (why ?? "nguyên liệu") + "! Khách bỏ đi. Mua thêm khi đóng cửa.", false, 5f);
+                    _prompt?.ShowNotice("Hết " + (why ?? "nguyên liệu") + "! Khách bỏ đi. Bấm B mua nhanh (giá gấp đôi) hoặc mua khi đóng cửa.", false, 5f);
                     Orders.Fail(id, FailureReason.CustomerLeft);
                 }
             }

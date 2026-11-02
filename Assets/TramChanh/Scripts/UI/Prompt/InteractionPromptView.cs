@@ -358,7 +358,7 @@ namespace TramChanh.UI.Prompt
             _hud?.Tick();
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.f1Key.wasPressedThisFrame) { ToggleCredits(); }
-            if (keyboard != null && keyboard.rKey.wasPressedThisFrame) { EmergencyRestockRequested?.Invoke(); }
+            if (keyboard != null && keyboard.bKey.wasPressedThisFrame) { EmergencyRestockRequested?.Invoke(); }
             if (_pauseMenu != null)
             {
                 bool paused = _pauseInput != null && _pauseInput.IsPausedByUser;
