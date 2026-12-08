@@ -112,6 +112,18 @@ namespace TramChanh.UI.Menu
             cashRow.Add(moneyIcon);
             cashRow.Add(_cash);
             box.Add(cashRow);
+            title.style.flexShrink = 0f;
+            cashRow.style.flexShrink = 0f;
+
+            // Ingredients and upgrades scroll; the basket, difficulty, message and "Mở hàng" stay fixed below. Without this the
+            // box (max 92% of the screen) squeezed rows to zero height at 1080p and the four ingredient rows were drawn on top
+            // of each other.
+            var list = new ScrollView(ScrollViewMode.Vertical) { name = "SupplierList" };
+            list.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            list.style.flexShrink = 1f;
+            list.style.flexGrow = 0f;
+            list.style.minHeight = 160f;
+            box.Add(list);
 
             foreach (Ingredient ingredient in StockBook.Ingredients)
             {
@@ -120,6 +132,7 @@ namespace TramChanh.UI.Menu
                 row.style.flexDirection = FlexDirection.Row;
                 row.style.alignItems = Align.Center;
                 row.style.marginTop = 4f;
+                row.style.flexShrink = 0f;
                 var label = new Label();
                 label.style.flexGrow = 1f;
                 label.style.fontSize = 17f;
@@ -135,7 +148,7 @@ namespace TramChanh.UI.Menu
                 UiStyle.StyleButton(buy, true, 32f);
                 buy.style.fontSize = 13.5f;
                 row.Add(buy);
-                box.Add(row);
+                list.Add(row);
                 _rowLabels[ingredient] = label;
                 _buyButtons[ingredient] = buy;
             }
@@ -145,12 +158,14 @@ namespace TramChanh.UI.Menu
             _stars.style.color = new Color(0.99f, 0.78f, 0.15f, 1f);
             _stars.style.unityTextAlign = TextAnchor.MiddleCenter;
             _stars.style.marginTop = 12f;
-            box.Add(_stars);
+            _stars.style.flexShrink = 0f;
+            list.Add(_stars);
             _starRow = new VisualElement();
             _starRow.style.flexDirection = FlexDirection.Row;
             _starRow.style.justifyContent = Justify.Center;
             _starRow.style.marginTop = 2f;
-            box.Add(_starRow);
+            _starRow.style.flexShrink = 0f;
+            list.Add(_starRow);
 
             foreach (UpgradeInfo info in UpgradeBook.All)
             {
@@ -159,13 +174,21 @@ namespace TramChanh.UI.Menu
                 row.style.flexDirection = FlexDirection.Row;
                 row.style.alignItems = Align.Center;
                 row.style.marginTop = 3f;
+                row.style.flexShrink = 0f; // a label that wraps to two lines makes the row taller instead of running into the basket
                 var label = new Label();
                 label.style.flexGrow = 1f;
+                label.style.flexShrink = 1f;
                 label.style.fontSize = 15f;
                 label.style.whiteSpace = WhiteSpace.Normal;
                 label.style.color = new Color(0.95f, 0.96f, 0.94f, 1f);
                 Image upgradeIcon = UiIcons.Make(UiIcons.NameFor(info.Id), 30f);
                 upgradeIcon.style.marginRight = 8f;
+                if (upgradeIcon.image == null)
+                {
+                    // No icon for this upgrade: keep its slot so the text lines up with the rows above.
+                    upgradeIcon.style.display = DisplayStyle.Flex;
+                    upgradeIcon.style.visibility = Visibility.Hidden;
+                }
                 VisualElement card = MakeDragCard(DragPayload.ForUpgrade(captured));
                 card.Add(upgradeIcon);
                 card.Add(label);
@@ -180,7 +203,7 @@ namespace TramChanh.UI.Menu
                 UiStyle.StyleButton(buy, true, 30f);
                 buy.style.fontSize = 13.5f;
                 row.Add(buy);
-                box.Add(row);
+                list.Add(row);
                 _upgradeLabels[info.Id] = label;
                 _upgradeButtons[info.Id] = buy;
             }
@@ -195,16 +218,19 @@ namespace TramChanh.UI.Menu
             _basketText.pickingMode = PickingMode.Ignore;
             _basket.Add(_basketText);
             SetBasket(null, false);
+            _basket.style.flexShrink = 0f;
             box.Add(_basket);
 
             _difficulty = new Button(() => { context.CycleDifficulty?.Invoke(); Refresh(string.Empty); context.Changed?.Invoke(); });
             UiStyle.StyleButton(_difficulty, false, 34f);
             _difficulty.style.marginTop = 10f;
+            _difficulty.style.flexShrink = 0f;
             box.Add(_difficulty);
 
             _nightIcon = UiIcons.Make(UiIcons.NameFor(NightEvent.Clear), 32f);
             _nightIcon.style.alignSelf = Align.Center;
             _nightIcon.style.marginTop = 8f;
+            _nightIcon.style.flexShrink = 0f;
             box.Add(_nightIcon);
 
             _message = new Label();
@@ -213,12 +239,14 @@ namespace TramChanh.UI.Menu
             _message.style.marginTop = 8f;
             _message.style.unityTextAlign = TextAnchor.MiddleCenter;
             _message.style.whiteSpace = WhiteSpace.Normal;
+            _message.style.flexShrink = 0f;
             box.Add(_message);
 
             var done = new Button(() => onDone?.Invoke()) { text = "Mở hàng" };
             UiStyle.StyleButton(done, true, 46f);
             done.style.fontSize = 18f;
             done.style.marginTop = 12f;
+            done.style.flexShrink = 0f;
             box.Add(done);
 
             _panel.Add(_ghost);

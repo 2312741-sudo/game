@@ -35,9 +35,13 @@ namespace TramChanh.EditorTools
         private const string CordPrefab = PrefabFolder + "/PF_FX_PowerCord.prefab";
 
         // ---------------------------------------------------------------- tuning (reasons are in the course document)
-        private const float RainBoxSize = 20f;          // metres, side of the emitter box
-        private const float RainRate = 700f;            // particles per second at full rain
-        private const int RainMaxParticles = 600;
+        private const float RainBoxSize = 24f;          // metres, side of the emitter box
+        private const float RainRate = 2600f;           // particles per second at full rain
+        private const int RainMaxParticles = 3000;      // rate x longest life (1 s) plus headroom
+        // Drops are thin streaks: about 2-3 cm wide and 1.2 m long once stretched. Wider drops (10-16 cm) read as snow flakes.
+        private const float RainDropMinSize = 0.018f;
+        private const float RainDropMaxSize = 0.03f;
+        private const float RainStreakLength = 40f;     // Stretched Billboard length scale: length = size x this + speed x velocity scale
         private const float SplashProbability = 0.15f;  // share of drops that make a splash
         private static readonly Vector2 WindRange = new Vector2(4f, 8f); // Force over Lifetime X, m/s^2
 
@@ -141,7 +145,7 @@ namespace TramChanh.EditorTools
             main.playOnAwake = false;
             main.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.0f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(13f, 17f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.10f, 0.16f);
+            main.startSize = new ParticleSystem.MinMaxCurve(RainDropMinSize, RainDropMaxSize);
             main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.72f, 0.80f, 0.92f, 0.30f), new Color(0.92f, 0.96f, 1f, 0.60f));
             main.gravityModifier = 0f;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
@@ -186,7 +190,7 @@ namespace TramChanh.EditorTools
             // Renderer: Stretched Billboard turns each particle into a streak along its velocity (so the wind tilt shows).
             ParticleSystemRenderer renderer = ps.GetComponent<ParticleSystemRenderer>();
             renderer.renderMode = ParticleSystemRenderMode.Stretch;
-            renderer.lengthScale = 8f;
+            renderer.lengthScale = RainStreakLength;
             renderer.velocityScale = 0.02f;
             renderer.cameraVelocityScale = 0f;
             ApplyCheapRendering(renderer, material);

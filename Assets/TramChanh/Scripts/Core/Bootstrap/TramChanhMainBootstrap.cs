@@ -40,6 +40,8 @@ namespace TramChanh.App
         public const int TableCount = 10;
         public const int FirstTableInteractableId = 31;
         public const string SeatAnchor = "Seat";
+        /// <summary>How far behind the stool centre a seated customer sits, so knees and hands stay clear of the crate table.</summary>
+        public const float SeatBackFromStoolCentreMeters = 0.10f;
         private const double MaxCustomerTickSeconds = 0.25d;
         // Vehicle customers use their own id range so they never share an id with director-seated customers (100+).
         private const int FirstVehicleCustomerId = 1000000;
@@ -201,6 +203,13 @@ namespace TramChanh.App
             _settings.Load(new PlayerPrefsSettingsStore());
             ApplySettings();
             _prompt.AttachPauseMenu(_input, _settings, () => { ApplySettings(); _settings.Save(new PlayerPrefsSettingsStore()); }, QuitGame);
+            // Freezes time while paused and adds "Về menu chính". No save here: progress is saved at the end of each day,
+            // so leaving mid-night restarts that night instead of keeping half a night's money.
+            var promptDocument = _prompt.GetComponent<UnityEngine.UIElements.UIDocument>();
+            if (promptDocument != null && promptDocument.rootVisualElement != null)
+            {
+                PauseController.Attach(_prompt.gameObject, _input, promptDocument.rootVisualElement);
+            }
             _progress = new GameProgress();
             _progress.Load(new PlayerPrefsSettingsStore());
             // Tests start from the day-one stock so an empty saved stock on a developer machine cannot fail their orders.
@@ -392,7 +401,14 @@ namespace TramChanh.App
             Transform artSeat = source != null ? source.Find(SeatAnchor) : null;
             var seat = new GameObject(SeatAnchor).transform;
             seat.SetParent(root, false);
-            if (artSeat != null) { seat.SetPositionAndRotation(artSeat.position, artSeat.rotation); }
+            if (artSeat != null)
+            {
+                // The art Seat is the stool centre. A seated body reaches about 0.45 m forward (thighs, knees, hands), so
+                // sitting on the centre pushed the legs and hands into the crate table. Sit a little back on the stool.
+                Vector3 back = -artSeat.forward; back.y = 0f;
+                Vector3 position = back.sqrMagnitude > 0.0001f ? artSeat.position + back.normalized * SeatBackFromStoolCentreMeters : artSeat.position;
+                seat.SetPositionAndRotation(position, artSeat.rotation);
+            }
             else
             {
                 seat.localPosition = _defaultSeatOffset;

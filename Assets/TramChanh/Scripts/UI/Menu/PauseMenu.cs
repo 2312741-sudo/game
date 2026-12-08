@@ -264,9 +264,38 @@ namespace TramChanh.UI.Menu
             var slider = new Slider(min, max) { value = value };
             if (name != null) { slider.name = name; }
             slider.style.height = 24f;
+            StyleSliderParts(slider);
             slider.RegisterValueChangedCallback(e => onChanged(e.newValue));
             parent.Add(slider);
             return slider;
+        }
+
+        /// <summary>The default knob is a thin 8 x 18 px bar that is hard to see and to grab; draw a round orange knob on a thicker track.</summary>
+        private static void StyleSliderParts(Slider slider)
+        {
+            VisualElement tracker = slider.Q(className: BaseSlider<float>.trackerUssClassName);
+            if (tracker != null)
+            {
+                tracker.style.height = 6f;
+                tracker.style.marginTop = -3f;
+                tracker.style.backgroundColor = new Color(1f, 1f, 1f, 0.22f);
+                tracker.style.borderTopWidth = 0f; tracker.style.borderBottomWidth = 0f; tracker.style.borderLeftWidth = 0f; tracker.style.borderRightWidth = 0f;
+                tracker.style.borderTopLeftRadius = 3f; tracker.style.borderTopRightRadius = 3f; tracker.style.borderBottomLeftRadius = 3f; tracker.style.borderBottomRightRadius = 3f;
+            }
+            VisualElement dragger = slider.Q(className: BaseSlider<float>.draggerUssClassName);
+            if (dragger != null)
+            {
+                const float knob = 18f;
+                dragger.style.width = knob;
+                dragger.style.height = knob;
+                dragger.style.marginTop = -knob / 2f;
+                dragger.style.backgroundColor = UiStyle.Orange;
+                Color edge = UiStyle.Cream;
+                dragger.style.borderTopWidth = 2f; dragger.style.borderBottomWidth = 2f; dragger.style.borderLeftWidth = 2f; dragger.style.borderRightWidth = 2f;
+                dragger.style.borderTopColor = edge; dragger.style.borderBottomColor = edge; dragger.style.borderLeftColor = edge; dragger.style.borderRightColor = edge;
+                dragger.style.borderTopLeftRadius = knob / 2f; dragger.style.borderTopRightRadius = knob / 2f;
+                dragger.style.borderBottomLeftRadius = knob / 2f; dragger.style.borderBottomRightRadius = knob / 2f;
+            }
         }
     }
 }

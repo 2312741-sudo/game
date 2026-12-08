@@ -373,11 +373,13 @@ class ObjMesh:
         u1, u2 = u_range
         v1, v2 = v_range
         base_t = len(self.uvs)
+        # Unity mirrors an OBJ on X when it imports it (Docs/Design/ART_PIPELINE.md),
+        # so U runs right-to-left in the file; the sign text then reads correctly in the game.
         t_front = [
-            self.add_uv(u1, v1),
             self.add_uv(u2, v1),
-            self.add_uv(u2, v2),
+            self.add_uv(u1, v1),
             self.add_uv(u1, v2),
+            self.add_uv(u2, v2),
         ]
         t_side = [
             self.add_uv(0.01, 0.01),
@@ -457,7 +459,7 @@ def generate_models():
     }
 
     for name, boxes in configs.items():
-        m = BoxMesh(name)
+        m = ObjMesh(name)
         for b in boxes:
             m.add_box(*b)
         out_p = os.path.join(model_dir, f"{name}.obj")

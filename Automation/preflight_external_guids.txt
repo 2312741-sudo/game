@@ -15,3 +15,11 @@ d7fd9488000d3734a9e00ee676215985 # com.unity.render-pipelines.core VolumeProfile
 70afe9e12c7a7ed47911bb608a23a8ff # com.unity.render-pipelines.universal SplitToning
 81180773991d8724ab7f2d216912b564 # com.unity.render-pipelines.universal ChromaticAberration
 594ea882c5a793440b60ff72d896021e # com.unity.render-pipelines.universal TerrainLit material (Terrain default material template)
+bf2edee5c58d82540a51f03df9d42094 # com.unity.render-pipelines.universal UniversalRenderPipelineAsset
+de640fe3d0db1804a85f9fc8f5cadab6 # com.unity.render-pipelines.universal UniversalRendererData
+f62c9c65cf3354c93be831c8bc075510 # com.unity.render-pipelines.universal ScreenSpaceAmbientOcclusion
+53626a513ea68ce47b59dc1299fe3959 # com.unity.render-pipelines.universal ProbeVolumeSamplingDebugPositionNormal.compute (renderer debug resource)
+573620ae32aec764abd4d728906d2587 # com.unity.render-pipelines.universal HDRDebugView.shader (renderer debug resource)
+cf852408f2e174538bcd9b7fda1c5ae7 # com.unity.render-pipelines.universal DebugReplacement.shader (renderer debug resource)
+e3d24661c1e055f45a7560c033dbb837 # com.unity.render-pipelines.universal Textures/BlueNoise64/L/LDR_LLL1_0.png (pipeline asset texture)
+f9ee4ed84c1d10c49aabb9b210b0fc44 # com.unity.render-pipelines.universal Textures/BayerMatrix.png (pipeline asset texture)

@@ -327,7 +327,7 @@ namespace TramChanh.EditorTools
 
         private static void AddBulbVisual(Transform parent)
         {
-            Material glass = EnsureMaterial("MAT_Hanging_Bulb_Glow", new Color(1f, 0.93f, 0.78f), new Color(5.0f, 3.4f, 1.6f), 0.9f, 0f);
+            Material glass = EnsureMaterial("MAT_Hanging_Bulb_Glow", new Color(1f, 0.88f, 0.62f), new Color(1.6f, 1.05f, 0.45f), 0.9f, 0f); // softer than 5.0: at 5 the whole glass blew out to a white blob under bloom
             Material socket = EnsureMaterial("MAT_Hanging_Bulb_Socket", new Color(0.18f, 0.13f, 0.09f), Color.black, 0.55f, 0.85f);
             AddMeshPart(parent, "Socket", BulbMeshFolder + "SM_HangingBulb_v2_Socket.obj", socket);
             AddMeshPart(parent, "Glass", BulbMeshFolder + "SM_HangingBulb_v2_Glass.obj", glass);

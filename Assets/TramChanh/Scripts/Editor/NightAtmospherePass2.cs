@@ -71,7 +71,7 @@ namespace TramChanh.Editor
         private const LightShadows MoonShadows = LightShadows.None;
 
         // Emission (HDR multipliers on a colour-temperature colour)
-        private const float FilamentKelvin = 2700f, FilamentEmission = 6.0f;
+        private const float FilamentKelvin = 2700f, FilamentEmission = 1.4f; // the filament material covers the whole bulb mesh; 6.0 (and 3.0) blew it out to a white blob under bloom
         private const float GlassKelvin = 2700f, GlassEmission = 0.6f;
 
         // Fog and ambient
