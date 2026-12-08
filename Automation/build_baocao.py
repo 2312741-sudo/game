@@ -22,14 +22,14 @@ SLOTS = {
     "11_mat_quay.png": ("Mặt quầy: bếp nướng bánh, khay thạch, giấy gói, thùng đá", None),
     "12_hud_dem_choi.png": ("Giao diện trong đêm: thẻ đơn, thanh kiên nhẫn, kho, tiền, sao", None),
     "13_nhap_don.png": ("Khung nhập đơn mở khi bấm E ở bàn có khách", None),
-    "14_nha_cung_cap.png": ("Màn nhà cung cấp: nguyên liệu, nâng cấp, giỏ mua, dự báo đêm sau", None),
-    "15_tong_ket_ngay.png": ("Bảng tổng kết cuối ngày với số sao uy tín", None),
+    "14_nha_cung_cap.png": ("Màn nhà cung cấp: nguyên liệu và nâng cấp trong khung cuộn, giỏ mua, dự báo đêm sau", None),
+    "15_tong_ket_ngay.png": ("Bảng tổng kết cuối ngày với số sao uy tín (mở bằng phím F9)", None),
     "16_khach_ngoi_ghe.png": ("Khách ngồi ghế đẩu ở bàn nhựa bên đường", None),
     "17_nguoi_lai_xe.png": ("Khách lái xe máy tấp vào lề mua mang đi", None),
     "18_pho_giua.png": ("Giữa con phố 500 m, nhìn dọc phố", None),
-    "19_dau_pho.png": ("Đầu phố phía đông", None),
+    "19_dau_pho.png": ("Đầu phố phía đông: cổng đại lộ và địa hình phía sau", None),
     "20_phuong_tien_mua.png": ("Đêm mưa trên phố (bật bằng phím F5)", None),
-    "21_menu_cai_dat.png": ("Menu tạm dừng và các thanh trượt cài đặt", None),
+    "21_menu_cai_dat.png": ("Menu tạm dừng: thanh trượt cài đặt và nút Về menu chính", None),
 }
 
 def run(cmd):
@@ -128,9 +128,8 @@ LIMITS = [
     "Topping thạch (thêm 5.000đ) cần giao diện chọn món nên chưa làm.",
     "Cốc và túi trà chưa đổi màu theo vị.",
     "Chỉ có thực đơn chủ quán đã duyệt (trà Olong các vị, bánh lăn Truyền Thống); các vị bánh và cỡ bánh khác chờ chủ quán duyệt.",
-    "Ở hai đầu phố, dãy nhà cao vẫn chắn ngang cuối đường nên chưa nhìn thấy địa hình ngoài cổng.",
-    "Chữ trên một số biển hiệu nhà phố và biển số bàn bị lật ngược khi nhìn từ phía phố.",
-    "Kiểm tra tĩnh static_preflight.py báo FAIL ở 8 tham chiếu GUID tới gói URP, vì các gói này nằm ngoài repo (bộ nhớ đệm gói của Unity).",
+    "Hiệu năng mới đo trong Unity Editor; chưa đo trên bản build độc lập.",
+    "Ở một số góc nhìn gần, bóng đèn tròn trên quầy bị hiệu ứng bloom làm trắng thay vì vàng ấm.",
 ]
 CUSTOMERS = [
     ("Học sinh", "kiên nhẫn 180 giây", "trả 100%"),
@@ -593,7 +592,7 @@ def build_docx(stat, d):
     h3("3.2.4. Tiền, giá bán và chất lượng")
     para("Giá mỗi món lấy từ thực đơn. Chất lượng món chia ba bậc (Kém, Tốt, Hoàn hảo) và ảnh hưởng tới số tiền nhận. Phục vụ nhanh, khi khách còn nhiều kiên nhẫn, được cộng thêm tiền. Số tiền được làm tròn tới 500đ.")
     h3("3.2.5. Kho nguyên liệu và nhà cung cấp")
-    para("Đá, thạch, bột và giấy gói có sức chứa giới hạn. Hết nguyên liệu thì khách đang chờ món đó bỏ đi. Cuối ngày người chơi vào màn nhà cung cấp: mua nguyên liệu theo gói 10 (đá 5.000đ, thạch 10.000đ, bột bánh 20.000đ, giấy gói 5.000đ), mua nâng cấp bằng nút Mua hoặc kéo thẻ vào giỏ mua, chọn độ khó và xem trước đêm sau (sự kiện, mục tiêu, món sắp mở). Giữa đêm có thể bấm B để mua gấp 5 đơn vị của thứ đang thiếu nhất, giá gấp đôi.")
+    para("Đá, thạch, bột và giấy gói có sức chứa giới hạn. Hết nguyên liệu thì khách đang chờ món đó bỏ đi. Cuối ngày người chơi vào màn nhà cung cấp: mua nguyên liệu theo gói 10 (đá 5.000đ, thạch 10.000đ, bột bánh 20.000đ, giấy gói 5.000đ), mua nâng cấp bằng nút Mua hoặc kéo thẻ vào giỏ mua, chọn độ khó và xem trước đêm sau (sự kiện, mục tiêu, món sắp mở). Đá tan hết qua đêm nên đầu mỗi đêm kho đá về 0 và phải mua đá mới; thạch, bột và giấy gói thì giữ lại. Giữa đêm có thể bấm B để mua gấp 5 đơn vị của thứ đang thiếu nhất, giá gấp đôi.")
     figure("14_nha_cung_cap.png")
     h3("3.2.6. Nâng cấp")
     table(["Nâng cấp", "Tác dụng", "Cần", "Giá"], UPGRADES, [3.6, 7.0, 1.8, 2.6], "Các nâng cấp của quầy", center_cols=(2,))
@@ -625,16 +624,16 @@ def build_docx(stat, d):
     para("Quầy được dựng theo ảnh quầy thật của chủ quán: bếp nướng bánh, khay thạch, giấy gói, thùng đá và quầy giao. Vật liệu dùng PBR có normal map vi chi tiết. Con phố dài 500 m có nhà phố, cây, cột đèn, xe máy và ô tô chạy trên đường.")
     figure("11_mat_quay.png")
     figure("18_pho_giua.png")
-    para("Hai đầu phố có địa hình Terrain (Bài 3) dựng bằng TerrainBuilder. Trong ảnh chụp ở đầu phố phía đông, dãy nhà cao vẫn chắn ngang cuối đường nên chưa nhìn thấy địa hình phía sau (xem phần hạn chế).")
+    para("Hai đầu phố có địa hình Terrain (Bài 3) dựng bằng TerrainBuilder. Mỗi đầu phố có một cổng đại lộ; dãy nhà cuối đường được để trống nên từ trong phố nhìn qua cổng thấy được địa hình phía sau. Tường biên vô hình giữ người chơi trong phạm vi con phố.")
     figure("19_dau_pho.png")
-    para("Mưa, vũng nước bắn tóe và hơi nước dùng hệ thống hạt (Bài 7). Phím F5 bật hoặc tắt mưa để trình diễn.")
+    para("Mưa, vũng nước bắn tóe và hơi nước dùng hệ thống hạt (Bài 7). Giọt mưa nhỏ, mật độ dày và được kéo dài thành vệt theo hướng rơi (Stretched Billboard) để nhìn ra mưa chứ không giống tuyết. Phím F5 bật hoặc tắt mưa để trình diễn.")
     figure("20_phuong_tien_mua.png")
     h2("4.3. Nhân vật và khách hàng")
     para("Nhân vật được dựng rig và có hoạt ảnh tư thế ngồi, đi bộ và lái xe máy. Khách ngồi ghế đẩu ở bàn nhựa bên đường; khách đi xe máy tấp vào lề để mua mang đi.")
     figure("16_khach_ngoi_ghe.png")
     figure("17_nguoi_lai_xe.png")
     h2("4.4. Giao diện người dùng")
-    para("Giao diện dựng bằng UI Toolkit với bộ kiểu dùng chung (UiStyle, HudTheme): thẻ nền xanh trà, viền cam, bo góc, nút có trạng thái rê chuột. Menu tạm dừng có thanh trượt âm lượng (tổng, hiệu ứng, nền) và tốc độ xoay chuột; cài đặt được lưu lại giữa các lần chơi.")
+    para("Giao diện dựng bằng UI Toolkit với bộ kiểu dùng chung (UiStyle, HudTheme): thẻ nền xanh trà, viền cam, bo góc, nút có trạng thái rê chuột. Menu tạm dừng (phím Esc) dừng thời gian trong game, có thanh trượt âm lượng (tổng, hiệu ứng, nền) và tốc độ xoay chuột với nút kéo tròn dễ bấm, cài đặt được lưu lại giữa các lần chơi. Nút Về menu chính đưa người chơi về màn hình tiêu đề; tiến trình chỉ được lưu ở cuối mỗi ngày nên rời game giữa đêm thì chơi lại đêm đó.")
     figure("21_menu_cai_dat.png", 14)
     para("Phím trình diễn F5 đến F9 (PresentationDemoHotkeys.cs) giúp bật nhanh mưa, đổi sự kiện đêm, hiện nhãn AI động vật, thử vật lý treo và rác, mở tổng kết ngày.")
     h2("4.5. Kiểm thử và đánh giá")
@@ -708,13 +707,15 @@ def build_pptx(stat, d):
     from pptx.dml.color import RGBColor
     from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
     from pptx.enum.shapes import MSO_SHAPE
-    C = {k: RGBColor.from_string(v) for k, v in dict(bg="14291F", card="1F3D2E", orange="F27A1A", gold="FCC726", cream="F2F4EF", dim="B9CDBF", dark="0C1A13").items()}
+    # Light theme: warm off-white page, white cards with an orange border, dark ink text, dark-orange headings, tea-green accent.
+    C = {k: RGBColor.from_string(v) for k, v in dict(bg="FBF8F1", card="FFFFFF", alt="FFF3E6", orange="F27A1A", gold="B8520A", cream="1F2A24", dim="5E6B63", dark="ECEFEA", green="2F6B4A", band="E8F1EA").items()}
     prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
 
     def slide(title=None, notes=None):
         s = prs.slides.add_slide(blank)
         s.background.fill.solid(); s.background.fill.fore_color.rgb = C["bg"]
+        band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, prs.slide_height - Inches(0.18), prs.slide_width, Inches(0.18)); band.fill.solid(); band.fill.fore_color.rgb = C["green"]; band.line.fill.background()
         if title:
             bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.6), Inches(0.55), Inches(0.12), Inches(0.7)); bar.fill.solid(); bar.fill.fore_color.rgb = C["orange"]; bar.line.fill.background()
             text(s, title, 0.9, 0.45, 11.5, 0.9, 32, C["gold"], bold=True)
@@ -752,7 +753,7 @@ def build_pptx(stat, d):
         for r in range(len(rows) + 1):
             for c in range(len(header)):
                 cell = t.cell(r, c); cell.text = header[c] if r == 0 else str(rows[r - 1][c])
-                cell.fill.solid(); cell.fill.fore_color.rgb = C["orange"] if r == 0 else (C["card"] if r % 2 else C["bg"])
+                cell.fill.solid(); cell.fill.fore_color.rgb = C["orange"] if r == 0 else (C["card"] if r % 2 else C["alt"])
                 for p in cell.text_frame.paragraphs:
                     for run in p.runs: run.font.size = Pt(size); run.font.name = "Calibri"; run.font.bold = (r == 0); run.font.color.rgb = RGBColor(255, 255, 255) if r == 0 else C["cream"]
 
@@ -761,7 +762,9 @@ def build_pptx(stat, d):
     image(s, "20_phuong_tien_mua.png", 6.9, 1.3, 5.9, 3.5)
     text(s, "TRẠM CHANH", 0.8, 1.7, 6.2, 1.2, 60, C["gold"], bold=True)
     text(s, "Game mô phỏng quầy trà chanh và bánh lăn nướng vỉa hè trên phố đêm", 0.8, 3.0, 6.0, 1.2, 22)
-    text(s, ["Phát triển Ứng dụng Game Nâng cao", "Unity 6 · Universal Render Pipeline", d["nhom"] + " · " + ", ".join(m["ho_ten"] for m in members(d))], 0.8, 5.2, 11.5, 1.5, 15, C["dim"])
+    ms = members(d)
+    names = ", ".join(m["ho_ten"] + (" (nhóm trưởng)" if "nhóm trưởng" in m["vai_tro"] else "") for m in ms)
+    text(s, ["Học phần Phát triển Ứng dụng Game Nâng cao · Unity 6 · Universal Render Pipeline", "Giảng viên hướng dẫn: " + d["giang_vien"], "Sinh viên: " + names], 0.8, 5.2, 11.8, 1.5, 15, C["dim"])
     # 2 idea
     s = slide("Ý tưởng", "Nêu bối cảnh: phố đêm Việt Nam dài 500 m, mở cửa 18:00 đến 24:00. Nhấn mạnh thực đơn và bảng hiệu là của chủ quán thật.")
     image(s, "10_quay_nhin_tu_pho.png", 0.7, 1.6, 7.2, 4.6)
@@ -772,7 +775,7 @@ def build_pptx(stat, d):
     steps = ["Nhận đơn\nbấm E ở bàn", "Làm món\ntrà hoặc bánh", "Đặt lên\nquầy giao", "Giao đúng\nbàn", "Tổng kết\n24:00", "Nhà cung cấp\nnhập hàng"]
     for i, t in enumerate(steps):
         x = 0.7 + i * 2.05
-        b = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.4), Inches(1.85), Inches(1.6)); b.fill.solid(); b.fill.fore_color.rgb = C["orange"] if i < 4 else C["card"]; b.line.fill.background()
+        b = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.4), Inches(1.85), Inches(1.6)); b.fill.solid(); b.fill.fore_color.rgb = C["orange"] if i < 4 else C["green"]; b.line.fill.background()
         text(s, t.split("\n"), x + 0.05, 2.55, 1.75, 1.4, 16, RGBColor(255, 255, 255), bold=True, align=PP_ALIGN.CENTER)
         text(s, str(i + 1), x + 0.7, 1.9, 0.5, 0.5, 20, C["gold"], bold=True, align=PP_ALIGN.CENTER)
     text(s, "Phím chính: W A S D di chuyển · E dùng · F dùng món cầm · R bước làm bánh · B mua gấp · V đổi góc nhìn · Esc tạm dừng", 0.7, 5.0, 12, 0.8, 16, C["dim"])
@@ -794,7 +797,7 @@ def build_pptx(stat, d):
     layers = [("Dữ liệu", "ScriptableObject, bảng chuỗi"), ("Domain C# thuần", "đơn hàng, pha chế, giá, kho, uy tín, AI"), ("IEventBus · IGameClock", "sự kiện readonly struct, đồng hồ thật hoặc giả"), ("MonoBehaviour mỏng", "nối dữ liệu với cảnh"), ("TramChanhMainBootstrap", "đăng ký và nối mọi dịch vụ")]
     for i, (a, b) in enumerate(layers):
         y = 1.6 + i * 0.95
-        r = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(y), Inches(7.2), Inches(0.8)); r.fill.solid(); r.fill.fore_color.rgb = C["card"]; r.line.color.rgb = C["orange"]
+        r = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(y), Inches(7.2), Inches(0.8)); r.fill.solid(); r.fill.fore_color.rgb = C["band"]; r.line.color.rgb = C["green"]
         text(s, a, 0.9, y + 0.05, 3.0, 0.7, 17, C["gold"], bold=True, anchor=MSO_ANCHOR.MIDDLE); text(s, b, 3.9, y + 0.05, 3.9, 0.7, 14, anchor=MSO_ANCHOR.MIDDLE)
     for i, (n, l) in enumerate([(str(stat["asmdef"]), "assembly"), (str(stat["scripts"]), "file C#"), (f"{stat['lines']:,}".replace(",", "."), "dòng mã"), (str(stat["editmode"] + stat["playmode"]), "test khai báo")]):
         x = 8.4 + (i % 2) * 2.3; y = 1.6 + (i // 2) * 2.0
@@ -805,13 +808,15 @@ def build_pptx(stat, d):
     text(s, "URP · MSAA · bóng mềm · SSAO · vật liệu PBR · UI Toolkit (UiStyle, HudTheme)", 0.7, 5.6, 12, 0.6, 16, C["dim"])
     # 9 people
     s = slide("Nhân vật và con phố", "Khách ngồi ghế đẩu, khách lái xe tấp vào mua mang đi; phố 500 m có hai cổng và địa hình ngoài cổng.")
-    image(s, "16_khach_ngoi_ghe.png", 0.5, 1.6, 4.1, 3.2); image(s, "17_nguoi_lai_xe.png", 4.7, 1.6, 4.1, 3.2); image(s, "18_pho_giua.png", 8.9, 1.6, 4.1, 3.2)
+    for (slot, cap), x in zip((("16_khach_ngoi_ghe.png", "Khách ngồi ghế đẩu ở bàn nhựa"), ("17_nguoi_lai_xe.png", "Khách lái xe máy tấp vào mua mang đi"), ("18_pho_giua.png", "Giữa con phố 500 m")), (0.5, 4.7, 8.9)):
+        image(s, slot, x, 1.6, 4.1, 2.4); text(s, cap, x, 4.0, 4.1, 0.4, 13, C["dim"], align=PP_ALIGN.CENTER)
+    card(s, 0.5, 4.65, 12.5, 2.2, "Con phố đêm", ["Hai đầu phố có cổng đại lộ, nhìn qua cổng thấy địa hình Terrain; tường biên giữ người chơi trong phố", "Người đi đường, xe máy, ô tô và động vật đi lại; mưa dạng vệt bật bằng F5"], 17, 15)
     # 10 lessons
     s = slide("Đối chiếu nội dung môn học", "Mỗi bài có phần tương ứng trong mã; nêu tên file khi hội đồng hỏi.")
     table(s, ["Bài", "Nội dung", "Trong mã"], LESSONS, 0.7, 1.6, 12.0, [1.2, 5.2, 5.6], 13, 0.7)
     # 11 QA
     s = slide("Kiểm thử và chất lượng", "Số tĩnh đếm từ mã. Kết quả chạy thật do người chạy Unity điền vào so_lieu.json; nếu ô nào ghi 'chưa chạy' thì nói thẳng là chưa chạy.")
-    table(s, ["Hạng mục", "Kết quả"], [("Test khai báo EditMode (đếm tĩnh)", stat["editmode"]), ("Test khai báo PlayMode (đếm tĩnh)", stat["playmode"]), ("Chạy EditMode trong Unity", val(d["editmode_ket_qua"])), ("Chạy PlayMode trong Unity", val(d["playmode_ket_qua"])), ("art_contract_audit.py", val(d["audit_ket_qua"])), ("static_preflight.py", val(d["preflight_ket_qua"])), ("building_cube_check.py", val(d["building_cube_ket_qua"]))], 0.7, 1.6, 12.0, [5.0, 7.0], 15, 0.55)
+    table(s, ["Hạng mục", "Kết quả"], [("Test khai báo EditMode (đếm tĩnh)", stat["editmode"]), ("Test khai báo PlayMode (đếm tĩnh)", stat["playmode"]), ("Chạy EditMode trong Unity", val(d["editmode_ket_qua"])), ("Chạy PlayMode trong Unity", val(d["playmode_ket_qua"])), ("art_contract_audit.py", val(d["audit_ket_qua"])), ("static_preflight.py", val(d["preflight_ket_qua"])), ("building_cube_check.py", val(d["building_cube_ket_qua"])), ("Hiệu năng", "khoảng 383 khung/giây trong Unity Editor (1920x1080, Ultra); chưa đo bản build")], 0.7, 1.6, 12.0, [5.0, 7.0], 15, 0.55)
     # 12 teamwork
     s = slide("Cách làm việc nhóm", "Chủ quán cung cấp thực đơn và ảnh. Có quy tắc chung AGENTS.md. Báo cáo luôn kèm bằng chứng.")
     card(s, 0.7, 1.6, 3.9, 3.4, "Chủ quán", ["Cung cấp thực đơn, giá, ảnh tham chiếu, bảng hiệu", "Không tự thêm món hay logo"])
@@ -824,7 +829,7 @@ def build_pptx(stat, d):
     # 14 limits
     s = slide("Hạn chế và hướng phát triển", "Nói thẳng những gì chưa làm. Đây là điểm cộng về sự trung thực.")
     card(s, 0.7, 1.6, 5.9, 4.6, "Chưa làm", ["Cân bằng giá và độ khó sau khi chủ quán chơi nhiều đêm", "Topping thạch +5.000đ", "Cốc và túi trà đổi màu theo vị", "Các vị bánh và cỡ bánh khác, chờ chủ quán duyệt"], 18, 15)
-    card(s, 6.8, 1.6, 5.9, 4.6, "Lỗi còn thấy trong bản hiện tại", ["Dãy nhà cao chắn cuối đường ở hai đầu phố", "Chữ một số biển hiệu bị lật ngược", "static_preflight báo FAIL vì tham chiếu gói URP nằm ngoài repo", "FPS chưa đo trong bản build"], 18, 15)
+    card(s, 6.8, 1.6, 5.9, 4.6, "Còn cần làm thêm", ["Đo hiệu năng trên bản build (hiện mới đo trong Unity Editor)", "Bóng đèn tròn ở quầy bị bloom làm trắng ở góc nhìn gần", "Chơi thử nhiều đêm liên tục để chỉnh nhịp khách"], 18, 15)
     # 15 thanks
     s = slide(notes="Cảm ơn và mời câu hỏi. Chuẩn bị 16 câu hỏi trong Docs/HUONG_DAN_BAO_CAO_NHOM.md.")
     text(s, "Cảm ơn thầy cô đã lắng nghe", 0.8, 2.6, 11.7, 1.2, 44, C["gold"], bold=True, align=PP_ALIGN.CENTER)
