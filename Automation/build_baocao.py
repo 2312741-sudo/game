@@ -18,18 +18,18 @@ OUT = ROOT / "Docs/BaoCao"
 
 # slot -> (caption, fallback path relative to repo root or None). A fallback is an OLD image and is captioned as such.
 SLOTS = {
-    "10_quay_nhin_tu_pho.png": ("Quầy Trạm Chanh nhìn từ phía phố", "QA/Screenshots/Capture_20261015_1519/02_Stall_CustomerView.png"),
-    "11_mat_quay.png": ("Mặt quầy: bếp nướng, khay thạch, giấy gói", "QA/Screenshots/Capture_20261015_1519/04_Counter_CloseUp.png"),
-    "12_hud_dem_choi.png": ("Giao diện trong đêm: thẻ đơn, chấm màu vị, tiền, sao, thanh kiên nhẫn", "QA/Screenshots/MAC019/c1_hud_running.png"),
-    "13_nhap_don.png": ("Khung nhập đơn", None),
-    "14_nha_cung_cap.png": ("Màn nhà cung cấp: nguyên liệu, nâng cấp, giỏ mua", None),
-    "15_tong_ket_ngay.png": ("Tổng kết cuối ngày với số sao", "QA/Screenshots/MAC019/c2_end_of_day.png"),
-    "16_khach_ngoi_ghe.png": ("Khách ngồi ghế đẩu ăn uống", None),
-    "17_nguoi_lai_xe.png": ("Khách lái xe máy tấp vào mua mang đi", None),
-    "18_pho_giua.png": ("Giữa con phố 500 m", None),
-    "19_dau_pho.png": ("Đầu phố và địa hình ngoài cổng", "Docs/BaoCao/hinh/02_terrain_dau_pho.png"),
-    "20_phuong_tien_mua.png": ("Đêm mưa trên phố", "Docs/BaoCao/hinh/01_quay_mua_vungnuoc_nguoi.png"),
-    "21_menu_cai_dat.png": ("Menu tạm dừng và cài đặt", "Docs/BaoCao/hinh/04_menu_cai_dat_moi.png"),
+    "10_quay_nhin_tu_pho.png": ("Quầy Trạm Chanh nhìn từ phía phố, bảng hiệu và bảng thực đơn", None),
+    "11_mat_quay.png": ("Mặt quầy: bếp nướng bánh, khay thạch, giấy gói, thùng đá", None),
+    "12_hud_dem_choi.png": ("Giao diện trong đêm: thẻ đơn, thanh kiên nhẫn, kho, tiền, sao", None),
+    "13_nhap_don.png": ("Khung nhập đơn mở khi bấm E ở bàn có khách", None),
+    "14_nha_cung_cap.png": ("Màn nhà cung cấp: nguyên liệu, nâng cấp, giỏ mua, dự báo đêm sau", None),
+    "15_tong_ket_ngay.png": ("Bảng tổng kết cuối ngày với số sao uy tín", None),
+    "16_khach_ngoi_ghe.png": ("Khách ngồi ghế đẩu ở bàn nhựa bên đường", None),
+    "17_nguoi_lai_xe.png": ("Khách lái xe máy tấp vào lề mua mang đi", None),
+    "18_pho_giua.png": ("Giữa con phố 500 m, nhìn dọc phố", None),
+    "19_dau_pho.png": ("Đầu phố phía đông", None),
+    "20_phuong_tien_mua.png": ("Đêm mưa trên phố (bật bằng phím F5)", None),
+    "21_menu_cai_dat.png": ("Menu tạm dừng và các thanh trượt cài đặt", None),
 }
 
 def run(cmd):
@@ -88,8 +88,9 @@ def load_data():
     d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     d.setdefault("ngay_cap_nhat", datetime.date.today().isoformat())
     d.setdefault("nhom", "Nhóm [điền tên nhóm]")
-    d.setdefault("thanh_vien", ["[Thành viên 1]", "[Thành viên 2]", "[Thành viên 3]", "[Thành viên 4]"])
-    d.setdefault("giang_vien", "[điền tên giảng viên]")
+    # thanh_vien: list of {"ho_ten", "mssv", "lop", "email"} (a plain name string also works); missing fields print as [ ... ]
+    d.setdefault("thanh_vien", [{} for _ in range(4)])
+    d.setdefault("giang_vien", "[Học vị, họ tên giảng viên]")
     for k in ("editmode_ket_qua", "playmode_ket_qua", "audit_ket_qua", "preflight_ket_qua", "building_cube_ket_qua", "fps_ghi_chu", "ghi_chu_choi_thu"):
         d.setdefault(k, None)
     return d
@@ -106,13 +107,30 @@ MENU = [
     ("4★", "Trà Olong - Đào", "30.000đ"),
     ("5★", "Trà Olong - Quả mọng, Mãng cầu", "30.000đ"),
 ]
+# (name, effect, stars needed, price), as in Scripts/Core/UpgradeBook.cs and the supplier screen
 UPGRADES = [
-    ("Thùng đá lớn", "Chứa thêm 20 đá", "150.000đ"),
-    ("Tủ kho", "Thạch, bột, giấy gói chứa thêm 20", "200.000đ"),
-    ("Đèn dây", "Khách kiên nhẫn hơn 15%", "250.000đ"),
-    ("Mối nhập sỉ", "Nguyên liệu rẻ hơn 10%", "300.000đ"),
-    ("Nhân viên phụ", "Tự nhận đơn ở bàn, lương 30.000đ mỗi đêm (cần 3★)", "350.000đ"),
-    ("Bảng menu vàng", "Mọi đơn trả thêm 10%", "400.000đ"),
+    ("Thùng đá lớn", "Chứa thêm 20 đá", "0★", "150.000đ"),
+    ("Tủ kho", "Thạch, bột, giấy gói chứa thêm 20", "1★", "200.000đ"),
+    ("Đèn dây", "Khách kiên nhẫn hơn 15%", "2★", "250.000đ"),
+    ("Mối nhập sỉ", "Nguyên liệu rẻ hơn 10%", "3★", "300.000đ"),
+    ("Nhân viên phụ", "Tự nhận đơn ở bàn, lương 30.000đ mỗi đêm", "3★", "350.000đ"),
+    ("Bảng menu vàng", "Mọi đơn trả thêm 10%", "4★", "400.000đ"),
+]
+KEYS = [
+    ("W A S D, chuột", "Di chuyển, nhìn quanh"), ("E hoặc chuột trái", "Dùng thứ đang ngắm vào (quầy, bàn, xe)"),
+    ("F hoặc chuột phải", "Dùng món đang cầm"), ("R", "Bước tiếp theo khi làm bánh"),
+    ("B", "Mua gấp nguyên liệu ở cửa hàng góc phố, giá gấp đôi, cách nhau 30 giây"),
+    ("V", "Đổi góc nhìn thứ nhất / thứ ba"), ("H", "Mở hướng dẫn"), ("Esc", "Tạm dừng, chỉnh âm lượng và tốc độ chuột"),
+    ("F1", "Bảng ghi công"), ("F5 đến F9", "Phím trình diễn: mưa, sự kiện đêm, nhãn AI, vật lý, tổng kết ngày"),
+]
+LIMITS = [
+    "Cân bằng giá, độ khó và nhịp khách chưa được chỉnh sau khi chủ quán chơi nhiều đêm; hiện là bản chơi thử.",
+    "Topping thạch (thêm 5.000đ) cần giao diện chọn món nên chưa làm.",
+    "Cốc và túi trà chưa đổi màu theo vị.",
+    "Chỉ có thực đơn chủ quán đã duyệt (trà Olong các vị, bánh lăn Truyền Thống); các vị bánh và cỡ bánh khác chờ chủ quán duyệt.",
+    "Ở hai đầu phố, dãy nhà cao vẫn chắn ngang cuối đường nên chưa nhìn thấy địa hình ngoài cổng.",
+    "Chữ trên một số biển hiệu nhà phố và biển số bàn bị lật ngược khi nhìn từ phía phố.",
+    "Kiểm tra tĩnh static_preflight.py báo FAIL ở 8 tham chiếu GUID tới gói URP, vì các gói này nằm ngoài repo (bộ nhớ đệm gói của Unity).",
 ]
 CUSTOMERS = [
     ("Học sinh", "kiên nhẫn 180 giây", "trả 100%"),
@@ -136,123 +154,491 @@ LESSONS = [
 ]
 
 
-# ------------------------------------------------------------------ DOCX
+# ------------------------------------------------------------------ DOCX (bố cục theo mẫu báo cáo của Khoa CNTT, Trường Đại học Đà Lạt)
+SCRIPT_MODULES = [
+    ("Core", "Dịch vụ lõi, khởi tạo cảnh (bootstrap), thực đơn, giá, uy tín, nâng cấp, sự kiện đêm"),
+    ("Orders", "Đơn hàng, hàng đợi phiếu ở quầy, kệ món đã xong"),
+    ("Drinks", "Trạm pha trà: túi trà, thạch, đá, lắc"),
+    ("Cakes", "Trạm bánh lăn: đổ bột, nướng, lật, cắt, phết sốt, cuộn, gói"),
+    ("Customers", "Loại khách, độ kiên nhẫn, nhà phê bình"),
+    ("Lobby", "Bàn, điểm đỗ xe máy, nhận và giao đơn"),
+    ("Interaction", "Điều khiển người chơi, ngắm và tương tác"),
+    ("People", "Nhân vật, người đi đường, xe máy, AI động vật"),
+    ("Props", "Vật lý: vật treo, rác, vũng nước"),
+    ("Effects", "Hiệu ứng hạt: mưa, hơi nước, đèn"),
+    ("Audio", "Âm thanh, Audio Mixer"),
+    ("Save", "Lưu tiến trình và cài đặt"),
+    ("Stall", "Lắp ráp quầy và các điểm neo"),
+    ("UI", "Giao diện UI Toolkit: HUD, nhập đơn, tạm dừng, tổng kết, nhà cung cấp"),
+    ("Editor", "Công cụ trong Unity Editor: dựng prefab, kiểm tra, chụp ảnh"),
+    ("Debug", "Công cụ gỡ lỗi khi chạy"),
+]
+
+REFERENCES = [
+    "Unity Technologies. Unity Manual (Unity 6). Truy cập tháng 12/2026, từ https://docs.unity3d.com/Manual/index.html",
+    "Unity Technologies. Universal Render Pipeline. Truy cập tháng 12/2026, từ https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/index.html",
+    "Unity Technologies. Input System. Truy cập tháng 12/2026, từ https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/index.html",
+    "Unity Technologies. UI Toolkit. Truy cập tháng 12/2026, từ https://docs.unity3d.com/Manual/UIElements.html",
+    "Unity Technologies. Unity Test Framework. Truy cập tháng 12/2026, từ https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html",
+    "Microsoft. C# documentation. Truy cập tháng 12/2026, từ https://learn.microsoft.com/dotnet/csharp/",
+    "Git LFS. Git Large File Storage. Truy cập tháng 12/2026, từ https://git-lfs.com/",
+    "Tài liệu học phần Phát triển Ứng dụng Game Nâng cao, Bài 3 đến Bài 8.",
+]
+
+
+def members(d):
+    """Members as dicts (ho_ten, mssv, lop, email). Accepts strings in so_lieu.json for backward compatibility."""
+    out = []
+    for m in d["thanh_vien"]:
+        if isinstance(m, dict):
+            e = {k: m.get(k) or "[" + v + "]" for k, v in (("ho_ten", "Họ và tên"), ("mssv", "MSSV"), ("lop", "Lớp"), ("email", "Email"))}
+            e["vai_tro"] = m.get("vai_tro") or ""
+            e["cong_viec"] = m.get("cong_viec") or ["[điền công việc]"]
+            out.append(e)
+        else:
+            out.append({"ho_ten": str(m), "mssv": "[MSSV]", "lop": "[Lớp]", "email": "[Email]", "vai_tro": "", "cong_viec": ["[điền công việc]"]})
+    return out
+
+
 def build_docx(stat, d):
     from docx import Document
     from docx.shared import Pt, Cm, RGBColor
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+    from docx.enum.section import WD_SECTION
+    from docx.enum.table import WD_TABLE_ALIGNMENT
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    FONT = "Times New Roman"
+    BLACK = RGBColor(0, 0, 0)
+    today = datetime.date.fromisoformat(d["ngay_cap_nhat"])
+    year = today.year
+    mem = members(d)
+    gv = d["giang_vien"]
+    de_tai = "Xây dựng game mô phỏng quầy trà chanh Trạm Chanh bằng Unity"
+    hoc_phan = "Phát triển Ứng dụng Game Nâng cao"
+
     doc = Document()
     sec = doc.sections[0]
-    sec.left_margin = sec.right_margin = Cm(2.2)
-    st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11)
-    for h, sz in (("Heading 1", 16), ("Heading 2", 13)):
-        doc.styles[h].font.name = "Calibri"; doc.styles[h].font.size = Pt(sz)
-        doc.styles[h].font.color.rgb = RGBColor(0x14, 0x4A, 0x32)
+    sec.page_width, sec.page_height = Cm(21), Cm(29.7)
+    sec.top_margin = sec.bottom_margin = Cm(2.5)
+    sec.left_margin, sec.right_margin = Cm(3.5), Cm(2)
+    sec.footer_distance = Cm(1.2)
 
-    def para(t, bold=False, italic=False, align=None, size=None):
-        p = doc.add_paragraph(); r = p.add_run(t); r.bold = bold; r.italic = italic
-        if size: r.font.size = Pt(size)
-        if align: p.alignment = align
+    def set_font(style_or_run_font, size=None, bold=None, italic=None):
+        f = style_or_run_font
+        f.name = FONT
+        f.color.rgb = BLACK
+        if size is not None: f.size = Pt(size)
+        if bold is not None: f.bold = bold
+        if italic is not None: f.italic = italic
+
+    def fix_east_asia(style):
+        rpr = style.element.get_or_add_rPr()
+        fonts = rpr.find(qn("w:rFonts"))
+        if fonts is None:
+            fonts = OxmlElement("w:rFonts"); rpr.append(fonts)
+        for a in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            if fonts.get(qn(a)) is not None: del fonts.attrib[qn(a)]
+        for a in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+            fonts.set(qn(a), FONT)
+
+    normal = doc.styles["Normal"]
+    set_font(normal.font, 13); fix_east_asia(normal)
+    pf = normal.paragraph_format
+    pf.line_spacing = 1.5; pf.space_before = Pt(0); pf.space_after = Pt(6)
+    pf.first_line_indent = Cm(1.27); pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    for name, size, align, indent, brk in (("Heading 1", 16, WD_ALIGN_PARAGRAPH.CENTER, 0, True),
+                                           ("Heading 2", 14, WD_ALIGN_PARAGRAPH.LEFT, 0, False),
+                                           ("Heading 3", 13, WD_ALIGN_PARAGRAPH.LEFT, 0.6, False)):
+        s = doc.styles[name]
+        set_font(s.font, size, True, False); fix_east_asia(s)
+        p = s.paragraph_format
+        p.alignment = align; p.first_line_indent = Cm(0); p.left_indent = Cm(indent)
+        p.space_before = Pt(18 if name == "Heading 1" else 8); p.space_after = Pt(12 if name == "Heading 1" else 6)
+        p.line_spacing = 1.5; p.page_break_before = brk; p.keep_with_next = True
+    cap = doc.styles["Caption"]
+    set_font(cap.font, 13, False, True); fix_east_asia(cap)
+    cap.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cap.paragraph_format.first_line_indent = Cm(0)
+    cap.paragraph_format.space_before = Pt(4); cap.paragraph_format.space_after = Pt(10)
+    lb = doc.styles["List Bullet"]
+    set_font(lb.font, 13); fix_east_asia(lb)
+    lb.paragraph_format.line_spacing = 1.5; lb.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    lb.paragraph_format.space_after = Pt(3)
+    for tname in ("TOC 1", "TOC 2", "TOC 3", "Table of Figures"):
+        try:
+            s = doc.styles[tname]
+        except KeyError:
+            from docx.enum.style import WD_STYLE_TYPE
+            s = doc.styles.add_style(tname, WD_STYLE_TYPE.PARAGRAPH); s.base_style = normal
+        set_font(s.font, 13, tname == "TOC 1", False); fix_east_asia(s)
+        s.paragraph_format.first_line_indent = Cm(0); s.paragraph_format.space_after = Pt(2)
+        s.paragraph_format.left_indent = Cm({"TOC 1": 0, "TOC 2": 0.5, "TOC 3": 1.0}.get(tname, 0))
+
+    # Word re-computes the table of contents, the lists of figures and tables and the page numbers when the file opens.
+    upd = OxmlElement("w:updateFields"); upd.set(qn("w:val"), "true")
+    doc.settings.element.append(upd)
+
+    # ---------------- helpers
+    def para(text="", bold=False, italic=False, size=None, align=None, indent=True, space_after=None, style=None, keep=False):
+        p = doc.add_paragraph(style=style)
+        if text:
+            r = p.add_run(text); r.bold = bold; r.italic = italic
+            if size: r.font.size = Pt(size)
+        if align is not None: p.alignment = align
+        if not indent: p.paragraph_format.first_line_indent = Cm(0)
+        if space_after is not None: p.paragraph_format.space_after = Pt(space_after)
+        if keep: p.paragraph_format.keep_with_next = True
         return p
+
+    def rich(parts, indent=True, align=None):
+        """parts: list of (text, bold)."""
+        p = doc.add_paragraph()
+        for t, b in parts:
+            r = p.add_run(t); r.bold = b
+        if not indent: p.paragraph_format.first_line_indent = Cm(0)
+        if align is not None: p.alignment = align
+        return p
+
+    def title(text, size=16, space_after=12):
+        return para(text, bold=True, size=size, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, space_after=space_after)
+
+    def page_break():
+        doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+
+    def h1(t): doc.add_heading(t, 1)
+    def h2(t): doc.add_heading(t, 2)
+    def h3(t): doc.add_heading(t, 3)
+
     def bullets(items):
-        for t in items: doc.add_paragraph(t, style="List Bullet")
-    def table(header, rows, widths=None):
-        t = doc.add_table(rows=1, cols=len(header)); t.style = "Light Grid Accent 1"
+        for t in items:
+            doc.add_paragraph(t, style="List Bullet")
+
+    def field(p, instr, shown=""):
+        def fc(kind):
+            r = p.add_run(); e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), kind); r._r.append(e)
+        fc("begin")
+        r = p.add_run(); it = OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve"); it.text = " " + instr + " "; r._r.append(it)
+        fc("separate")
+        p.add_run(shown)
+        fc("end")
+
+    counters = {"Hình": 0, "Bảng": 0}
+
+    def caption(kind, text):
+        counters[kind] += 1
+        p = doc.add_paragraph(style="Caption")
+        p.add_run(kind + " ")
+        field(p, "SEQ " + kind + " \\* ARABIC", str(counters[kind]))
+        p.add_run(". " + text)
+        return p
+
+    def cell_text(cell, text, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT, size=12):
+        cell.text = ""
+        lines = str(text).split("\n")
+        for i, ln in enumerate(lines):
+            p = cell.paragraphs[0] if i == 0 else cell.add_paragraph()
+            p.paragraph_format.first_line_indent = Cm(0); p.paragraph_format.line_spacing = 1.15
+            p.paragraph_format.space_after = Pt(2); p.paragraph_format.space_before = Pt(2); p.alignment = align
+            r = p.add_run(ln); r.bold = bold; r.font.size = Pt(size)
+
+    def table(header, rows, widths, cap_text=None, size=12, center_cols=()):
+        t = doc.add_table(rows=1, cols=len(header)); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
         for i, h in enumerate(header):
-            t.rows[0].cells[i].text = h
-            for r in t.rows[0].cells[i].paragraphs[0].runs: r.bold = True
+            cell_text(t.rows[0].cells[i], h, True, WD_ALIGN_PARAGRAPH.CENTER, size)
         for row in rows:
             cells = t.add_row().cells
-            for i, v in enumerate(row): cells[i].text = str(v)
-        doc.add_paragraph()
-    def figure(slot, width=14.5):
-        p, cap = pick_image(slot)
+            for i, v in enumerate(row):
+                cell_text(cells[i], v, False, WD_ALIGN_PARAGRAPH.CENTER if i in center_cols else WD_ALIGN_PARAGRAPH.LEFT, size)
+        for row in t.rows:
+            for i, w in enumerate(widths):
+                row.cells[i].width = Cm(w)
+        trpr = t.rows[0]._tr.get_or_add_trPr(); hdr = OxmlElement("w:tblHeader"); hdr.set(qn("w:val"), "true"); trpr.append(hdr)
+        keep_table_together(t)
+        if cap_text: caption("Bảng", cap_text)
+        else: para("", space_after=0)
+        return t
+
+    def figure(slot, width=15.0):
+        p, cap_text = pick_image(slot)
         if p:
-            doc.add_picture(str(p), width=Cm(width)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            doc.add_picture(str(compact_jpeg(p)), width=Cm(width))
+            pic = doc.paragraphs[-1]
+            pic.alignment = WD_ALIGN_PARAGRAPH.CENTER; pic.paragraph_format.first_line_indent = Cm(0)
+            pic.paragraph_format.keep_with_next = True; pic.paragraph_format.space_after = Pt(0)
         else:
-            para("[Chỗ để ảnh: " + SLOTS[slot][0] + "]", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER)
-        para("Hình. " + cap, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=9)
+            para("[Chỗ để ảnh: " + SLOTS[slot][0] + "]", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, keep=True)
+        caption("Hình", cap_text)
 
-    para("BÁO CÁO ĐỒ ÁN NHÓM", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=14)
-    para("TRẠM CHANH", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=28)
-    para("Game mô phỏng quầy trà chanh và bánh lăn nướng vỉa hè trên phố đêm", align=WD_ALIGN_PARAGRAPH.CENTER, size=13)
-    para("Môn học: Phát triển Ứng dụng Game Nâng cao  |  Unity 6 (6000.6.0f1), Universal Render Pipeline", align=WD_ALIGN_PARAGRAPH.CENTER)
-    para(d["nhom"] + "  |  Giảng viên: " + d["giang_vien"], align=WD_ALIGN_PARAGRAPH.CENTER)
-    para("Thành viên: " + ", ".join(d["thanh_vien"]), align=WD_ALIGN_PARAGRAPH.CENTER)
-    para("Cập nhật " + d["ngay_cap_nhat"] + " theo commit " + stat["head"], italic=True, align=WD_ALIGN_PARAGRAPH.CENTER)
-    figure("20_phuong_tien_mua.png", 13)
-    doc.add_page_break()
+    def keep_table_together(t):
+        """No row breaks across pages, and the whole table (with its caption) moves to the next page instead of splitting."""
+        for row in t.rows:
+            trpr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); cs.set(qn("w:val"), "true"); trpr.append(cs)
+            for c in row.cells:
+                for cp in c.paragraphs: cp.paragraph_format.keep_with_next = True
 
-    doc.add_heading("1. Giới thiệu", 1)
-    para("Trạm Chanh đặt người chơi sau một quầy trà trái cây và bánh lăn nướng trên con phố dài 500 m, mở cửa từ 18:00 đến 24:00 mỗi đêm. Khách ngồi ở bàn nhựa bên đường hoặc chạy xe máy tấp vào mua mang đi. Người chơi nhận đơn, pha trà, nướng bánh, đặt lên quầy giao rồi mang ra đúng người. Chơi nhiều đêm liên tiếp, kiếm tiền, nhập nguyên liệu, nâng cấp quầy và tăng số sao uy tín.")
-    para("Thực đơn, giá và bảng hiệu là của chủ quán, lấy từ ảnh và thông tin chủ quán cung cấp, nằm trong dữ liệu chứ không viết cứng trong mã. Tên quầy trên bảng hiệu là \"Trạm Chanh\".")
+    def no_borders(t):
+        tblpr = t._tbl.tblPr
+        b = OxmlElement("w:tblBorders")
+        for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            e = OxmlElement("w:" + side); e.set(qn("w:val"), "nil"); b.append(e)
+        tblpr.append(b)
+
+    def plain_table(rows, widths, aligns, bolds):
+        t = doc.add_table(rows=0, cols=len(widths)); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
+        no_borders(t)
+        for row in rows:
+            cells = t.add_row().cells
+            for i, v in enumerate(row):
+                cell_text(cells[i], v, bolds[i], aligns[i], 13)
+                for p in cells[i].paragraphs: p.paragraph_format.line_spacing = 1.3
+        for row in t.rows:
+            for i, w in enumerate(widths): row.cells[i].width = Cm(w)
+        keep_table_together(t)
+        return t
+
+    # ---------------- 1. bìa (section riêng, khung đôi, không đánh số trang)
+    for t in ("TRƯỜNG ĐẠI HỌC ĐÀ LẠT", "KHOA CÔNG NGHỆ THÔNG TIN"):
+        title(t, 16, 6)
+    para("", indent=False, space_after=24)
+    logo = HINH / "logo_dlu.png"
+    if logo.exists() and is_image(logo):
+        doc.add_picture(str(logo), width=Cm(4.6))
+        doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER; doc.paragraphs[-1].paragraph_format.first_line_indent = Cm(0)
+    para("", indent=False, space_after=30)
+    title("BÁO CÁO TIỂU LUẬN", 18, 2)
+    title("HỌC PHẦN " + hoc_phan.upper(), 14, 8)
+    title("XÂY DỰNG GAME MÔ PHỎNG QUẦY TRÀ CHANH", 18, 0)
+    title("“TRẠM CHANH” BẰNG UNITY", 18, 30)
+    rows = [("Giảng viên hướng dẫn:", gv)]
+    for i, m in enumerate(mem):
+        rows.append(("Sinh viên thực hiện:" if i == 0 else "", m["mssv"] + " – " + m["ho_ten"]))
+    plain_table(rows, [5.6, 8.5], [WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.LEFT], [True, False])
+    para("", indent=False, space_after=40)
+    para("Đà Lạt, tháng " + str(today.month) + " năm " + str(year), bold=True, italic=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
+
+    body = doc.add_section(WD_SECTION.NEW_PAGE)
+    body.page_width, body.page_height = Cm(21), Cm(29.7)
+    body.top_margin = body.bottom_margin = Cm(2.5)
+    body.left_margin, body.right_margin = Cm(3.5), Cm(2)
+    cover_sect = doc.sections[0]._sectPr
+    pgb = OxmlElement("w:pgBorders"); pgb.set(qn("w:offsetFrom"), "page")
+    for side in ("top", "left", "bottom", "right"):
+        e = OxmlElement("w:" + side); e.set(qn("w:val"), "thickThinSmallGap"); e.set(qn("w:sz"), "24")
+        e.set(qn("w:space"), "24"); e.set(qn("w:color"), "000000"); pgb.append(e)
+    cover_sect.find(qn("w:pgMar")).addnext(pgb)
+    body.footer.is_linked_to_previous = False
+    fp = body.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER; fp.paragraph_format.first_line_indent = Cm(0)
+    field(fp, "PAGE", "2")
+
+    # ---------------- 2. nhận xét của giáo viên hướng dẫn
+    title("NHẬN XÉT CỦA GIÁO VIÊN HƯỚNG DẪN", 14, 18)
+    for _ in range(16):
+        para("." * 120, indent=False, space_after=0)
+    para("Đà Lạt, ngày … tháng … năm " + str(year), italic=True, align=WD_ALIGN_PARAGRAPH.RIGHT, indent=False, space_after=0)
+    para("Giáo viên hướng dẫn", bold=True, align=WD_ALIGN_PARAGRAPH.RIGHT, indent=False, space_after=0)
+    para("[Ký tên và ghi rõ họ tên]", italic=True, align=WD_ALIGN_PARAGRAPH.RIGHT, indent=False)
+    page_break()
+
+    # ---------------- 3. đề cương
+    para("Trường Đại Học Đà Lạt", indent=False, space_after=0)
+    para("Khoa Công Nghệ Thông Tin", bold=True, indent=False, space_after=0)
+    para("--------", indent=False)
+    title("ĐỀ CƯƠNG THỰC HIỆN TIỂU LUẬN", 14, 8)
+    rich([("Tên đề tài: ", True), (de_tai, False)], indent=False)
+    rich([("Sinh viên thực hiện:", True)], indent=False)
+    table(["STT", "Họ và Tên", "MSSV", "Lớp", "Email Liên hệ"],
+          [(i + 1, m["ho_ten"], m["mssv"], m["lop"], m["email"]) for i, m in enumerate(mem)],
+          [1.2, 5.0, 2.4, 2.4, 4.5], None, 12, center_cols=(0,))
+    rich([("Giảng viên hướng dẫn: ", True), (gv, False)], indent=False)
+    rich([("1. Mục tiêu đề tài", True)], indent=False)
+    bullets([
+        "Xây dựng một game mô phỏng quản lý quầy trà chanh và bánh lăn nướng vỉa hè, chơi qua nhiều đêm, có tiền, kho, nâng cấp và uy tín.",
+        "Áp dụng nội dung học phần (Bài 3 đến Bài 8): địa hình, vật lý, UI Toolkit và kéo thả, âm thanh, hệ thống hạt, AI động vật.",
+        "Tổ chức mã nguồn theo module, tách logic khỏi MonoBehaviour để kiểm thử tự động bằng NUnit.",
+        "Rèn luyện kỹ năng làm việc nhóm, quản lý mã nguồn bằng Git và viết báo cáo, thuyết trình.",
+    ])
+    rich([("2. Nội dung đề tài", True)], indent=False)
+    for t in ("Chương 1: Tổng quan về đề tài", "Chương 2: Cơ sở lý thuyết và công nghệ",
+              "Chương 3: Phân tích và thiết kế game", "Chương 4: Xây dựng game và kiểm thử"):
+        rich([(t, True)], indent=False)
+    rich([("3. Phần mềm và công cụ sử dụng", True)], indent=False)
+    bullets([
+        "Unity 6 (6000.6.0f1) với Universal Render Pipeline, ngôn ngữ C#.",
+        "Các gói Unity: Input System, UI Toolkit, Unity Test Framework (NUnit), AI Navigation.",
+        "Blender: dựng và xuất mô hình 3D.",
+        "Git, Git LFS và GitHub: quản lý phiên bản và tệp lớn.",
+        "Python 3: các script kiểm tra kho mã và dựng báo cáo.",
+    ])
+    rich([("4. Dự kiến kết quả đạt được", True)], indent=False)
+    bullets([
+        "Một bản game chơi được trong cảnh chính, có vòng chơi một đêm đầy đủ: nhận đơn, làm món, giao món, tổng kết và nhập hàng.",
+        "Bộ kiểm thử tự động EditMode và PlayMode chạy được trong Unity Test Runner.",
+        "Báo cáo và bài thuyết trình mô tả thiết kế, cách xây dựng và kết quả kiểm thử.",
+    ])
+    rich([("5. Tài liệu tham khảo", True)], indent=False)
+    for i, ref in enumerate(REFERENCES[:4]):
+        para("[" + str(i + 1) + "] " + ref, indent=False, space_after=2)
+    para("Đà Lạt, ngày … tháng … năm " + str(year), italic=True, align=WD_ALIGN_PARAGRAPH.RIGHT, indent=False, keep=True)
+    sig = [("Giáo viên hướng dẫn", "SV thực hiện"), ("", ""), ("", ""), (gv, "\n".join(m["ho_ten"] for m in mem)),
+           ("", ""), ("BCN Khoa", "Tổ trưởng Bộ môn"), ("(Ký tên)", "(Ký tên)")]
+    plain_table(sig, [7.5, 7.5], [WD_ALIGN_PARAGRAPH.CENTER] * 2, [True, True])
+    page_break()
+
+    # ---------------- 4. lời cảm ơn
+    title("LỜI CẢM ƠN", 16, 12)
+    para("Trước hết, nhóm chúng em xin gửi lời cảm ơn chân thành đến giảng viên " + gv + ", người đã hướng dẫn và góp ý cho nhóm trong suốt quá trình tìm hiểu và thực hiện tiểu luận này, từ việc chọn đề tài, thiết kế cách chơi đến cách tổ chức mã nguồn và kiểm thử.")
+    para("Nhóm cũng xin cảm ơn chủ quán Trạm Chanh đã cung cấp thực đơn, giá bán, bảng hiệu và hình ảnh quầy thật để game được xây dựng sát với thực tế, cùng các thầy cô Khoa Công nghệ Thông tin, Trường Đại học Đà Lạt đã truyền đạt những kiến thức nền tảng trong quá trình học tập.")
+    para("Do thời gian và kiến thức còn hạn chế, tiểu luận không tránh khỏi thiếu sót. Nhóm rất mong nhận được ý kiến đóng góp của thầy cô và các bạn để hoàn thiện sản phẩm hơn.")
+    page_break()
+
+    # ---------------- 5. mục lục, danh mục hình, danh mục bảng
+    title("MỤC LỤC", 16, 12)
+    p = para(indent=False); field(p, 'TOC \\o "1-3" \\h \\z \\u', "Mục lục được Word cập nhật khi mở tệp (chuột phải, chọn Update Field nếu chưa thấy).")
+    h1("DANH MỤC HÌNH ẢNH")
+    p = para(indent=False); field(p, 'TOC \\h \\z \\c "Hình"', "Danh mục hình được Word cập nhật khi mở tệp.")
+    h1("DANH MỤC BẢNG BIỂU")
+    p = para(indent=False); field(p, 'TOC \\h \\z \\c "Bảng"', "Danh mục bảng được Word cập nhật khi mở tệp.")
+
+    # ---------------- 6. mở đầu
+    h1("MỞ ĐẦU")
+    para("Quán trà chanh và bánh lăn nướng trên vỉa hè là hình ảnh quen thuộc của phố đêm Việt Nam. Một quầy nhỏ phải phục vụ cùng lúc khách ngồi ghế nhựa bên đường và khách chạy xe máy tấp vào mua mang đi, trong khi người bán vừa pha trà, vừa nướng bánh, vừa tính tiền và lo nguyên liệu không bị hết giữa chừng. Nhịp làm việc dồn dập đó rất phù hợp để chuyển thành một trò chơi mô phỏng quản lý.")
+    para("Xuất phát từ thực tế này, nhóm thực hiện đề tài \"" + de_tai + "\" trong học phần " + hoc_phan + ". Game đặt người chơi sau quầy Trạm Chanh trên một con phố dài 500 m, mở cửa từ 18:00 đến 24:00 mỗi đêm. Người chơi tự tay nhận đơn, pha trà, nướng bánh và giao đúng bàn; cuối đêm xem tổng kết, nhập nguyên liệu và nâng cấp quầy để phục vụ tốt hơn vào đêm sau.")
+    para("Đề tài giúp nhóm vận dụng các nội dung của học phần như địa hình, vật lý, giao diện UI Toolkit, âm thanh, hệ thống hạt và trí tuệ nhân tạo cho nhân vật, đồng thời rèn luyện cách tổ chức một dự án Unity nhiều module, viết kiểm thử tự động và làm việc nhóm qua Git.")
+
+    # ---------------- chương 1
+    h1("CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI")
+    h2("1.1. Giới thiệu đề tài")
+    para("Trạm Chanh là game mô phỏng góc nhìn thứ nhất (có thể đổi sang góc nhìn thứ ba). Người chơi đứng sau một quầy trà trái cây và bánh lăn nướng trên con phố dài 500 m. Khách ngồi ở bàn nhựa bên đường hoặc chạy xe máy tấp vào lề. Người chơi nhận đơn, pha trà, nướng bánh, đặt món lên quầy giao rồi mang ra đúng người. Chơi nhiều đêm liên tiếp, người chơi kiếm tiền, nhập nguyên liệu, nâng cấp quầy và tăng số sao uy tín.")
+    para("Thực đơn, giá bán và bảng hiệu là của chủ quán, lấy từ ảnh và thông tin chủ quán cung cấp, được lưu trong dữ liệu chứ không viết cứng trong mã. Tên quầy trên bảng hiệu là \"Trạm Chanh\".")
     figure("10_quay_nhin_tu_pho.png")
+    h2("1.2. Lý do chọn đề tài")
+    para("Thứ nhất, một quầy bán hàng có đủ các yếu tố của game mô phỏng quản lý: thời gian giới hạn, khách hàng có độ kiên nhẫn, nguyên liệu có hạn và tiền để đầu tư. Thứ hai, đề tài có một quán thật làm hình mẫu nên thực đơn, giá và cách bày quầy có căn cứ rõ ràng. Thứ ba, con phố đêm là bối cảnh tự nhiên để thể hiện nhiều nội dung của học phần trong cùng một sản phẩm: địa hình ở hai đầu phố, vật lý của vật treo và rác, mưa và hơi nước bằng hệ thống hạt, âm thanh phố và AI của động vật đi lại.")
+    h2("1.3. Mục tiêu đề tài")
+    bullets([
+        "Xây dựng vòng chơi một đêm hoàn chỉnh: nhận đơn, làm trà và bánh, giao món, tổng kết ngày, nhập hàng và nâng cấp.",
+        "Tạo tiến trình qua nhiều đêm bằng tiền, uy tín (sao), mở khóa vị trà mới và nâng cấp quầy.",
+        "Dựng bối cảnh phố đêm 500 m với khách ngồi bàn, khách đi xe máy, người đi đường và động vật.",
+        "Tổ chức mã theo module có kiểm thử tự động, dữ liệu tách khỏi mã.",
+    ])
+    h2("1.4. Phạm vi nghiên cứu")
+    bullets([
+        "Game một người chơi, chạy trên máy tính cá nhân, điều khiển bằng bàn phím và chuột.",
+        "Một cảnh chơi chính (SCN_TramChanh_Main) gồm một quầy và một con phố dài 500 m.",
+        "Thực đơn chỉ gồm các món chủ quán đã duyệt: trà Olong các vị và bánh lăn nướng Truyền Thống.",
+        "Không có chơi mạng, không có cửa hàng trực tuyến hay thanh toán thật.",
+    ])
 
-    doc.add_heading("2. Cách chơi", 1)
+    # ---------------- chương 2
+    h1("CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ")
+    h2("2.1. Game mô phỏng quản lý")
+    para("Game mô phỏng quản lý đặt người chơi vào vai người vận hành một cơ sở kinh doanh. Thể loại này thường có hai vòng lặp. Vòng lặp ngắn diễn ra trong một ca làm việc: nhận yêu cầu, xử lý và giao kết quả trước khi hết thời gian. Vòng lặp dài nối các ca với nhau: tiền kiếm được dùng để mua nguyên liệu và nâng cấp, giúp ca sau phục vụ được nhiều hơn. Trạm Chanh áp dụng đúng hai vòng lặp này: một đêm bán hàng là vòng ngắn, chuỗi nhiều đêm với tiền, sao và nâng cấp là vòng dài.")
+    h2("2.2. Công nghệ sử dụng")
+    h3("2.2.1. Unity 6 và ngôn ngữ C#")
+    para("Unity là công cụ phát triển game đa nền tảng, cung cấp trình soạn cảnh, hệ thống thành phần (GameObject và Component), vật lý, hoạt ảnh, âm thanh và hệ thống hạt. Mã game viết bằng C#. Dự án dùng Unity 6 bản 6000.6.0f1.")
+    h3("2.2.2. Universal Render Pipeline (URP)")
+    para("URP là đường ống dựng hình có thể lập trình của Unity, cân bằng giữa chất lượng và hiệu năng. Dự án dùng URP với khử răng cưa MSAA, bóng mềm, che sáng môi trường SSAO và hậu kỳ (Bloom, Tonemapping, Color Adjustments, Vignette), tỉ lệ 1 đơn vị Unity bằng 1 mét.")
+    h3("2.2.3. Input System")
+    para("Gói Input System cho phép khai báo hành động (di chuyển, tương tác, tạm dừng) tách khỏi phím cụ thể. Nhờ vậy game có thể cho người chơi đổi phím và test có thể giả lập đầu vào.")
+    h3("2.2.4. UI Toolkit")
+    para("UI Toolkit dựng giao diện theo mô hình cây phần tử, tương tự HTML và CSS. Toàn bộ giao diện của game (HUD, khung nhập đơn, menu tạm dừng, tổng kết ngày, nhà cung cấp) dựng bằng UI Toolkit, có thao tác kéo thả thẻ vào giỏ mua.")
+    h3("2.2.5. Unity Test Framework")
+    para("Unity Test Framework dựa trên NUnit, chạy test ở hai chế độ: EditMode (không cần bấm Play, dùng cho logic C# thuần) và PlayMode (chạy trong cảnh thật). Dự án có " + str(stat["test_files"]) + " file test.")
+    h3("2.2.6. Git và Git LFS")
+    para("Mã nguồn được quản lý bằng Git trên GitHub. Các tệp nhị phân lớn như mô hình 3D, ảnh và âm thanh đi qua Git LFS để kho mã gọn. Mỗi phần việc làm trên nhánh riêng và được rà soát trước khi gộp.")
+    h2("2.3. Nội dung học phần được áp dụng")
+    para("Bảng dưới đây đối chiếu từng bài của học phần với phần tương ứng trong mã nguồn.")
+    table(["Bài", "Nội dung", "Nơi thể hiện trong mã"], LESSONS, [1.8, 6.0, 7.2], "Đối chiếu nội dung học phần với mã nguồn")
+
+    # ---------------- chương 3
+    h1("CHƯƠNG 3. PHÂN TÍCH VÀ THIẾT KẾ GAME")
+    h2("3.1. Phân tích yêu cầu")
+    h3("3.1.1. Yêu cầu chức năng")
+    bullets([
+        "Người chơi di chuyển, nhìn quanh, đổi góc nhìn thứ nhất và thứ ba.",
+        "Nhận đơn tại bàn hoặc tại điểm đỗ xe máy, nhập đơn và gửi vào quầy.",
+        "Pha trà và làm bánh theo từng bước, đặt món đã xong lên quầy giao, giao đúng bàn.",
+        "Hiển thị thẻ đơn, thanh kiên nhẫn, tiền, kho nguyên liệu, giờ trong đêm và số sao.",
+        "Tổng kết cuối ngày, màn nhà cung cấp để mua nguyên liệu và nâng cấp, chọn độ khó.",
+        "Tạm dừng, chỉnh âm lượng và tốc độ chuột, lưu cài đặt.",
+    ])
+    h3("3.1.2. Yêu cầu phi chức năng")
+    bullets([
+        "Giao diện tiếng Việt, chữ rõ trên nền tối của phố đêm.",
+        "Logic có thể kiểm thử tự động mà không cần mở cảnh.",
+        "Thực đơn, giá và chữ hiển thị nằm trong dữ liệu để đổi mà không sửa mã.",
+        "Mô hình nhẹ (dưới 50.000 tam giác mỗi mô hình) để giữ hiệu năng.",
+        "Tài sản lấy từ bên ngoài chỉ dùng giấy phép CC0 hoặc CC-BY và được ghi nguồn.",
+    ])
+    h2("3.2. Thiết kế gameplay")
+    h3("3.2.1. Vòng chơi một đêm")
     para("Một đêm gồm sáu bước:")
     bullets([
-        "Nhận đơn: đi tới bàn có khách chờ hoặc xe máy đỗ lề đường, nhìn vào đó và bấm E. Cửa sổ gọi món mở ra, nhập đơn rồi gửi vào quầy.",
+        "Nhận đơn: đi tới bàn có khách chờ hoặc xe máy đỗ lề đường, nhìn vào đó và bấm E. Cửa sổ gọi món mở ra, nhập đơn rồi gửi tới quầy.",
         "Làm món: lấy túi trà, thêm thạch, đá, lắc, lau túi; hoặc đổ bột, nướng, lật, cắt, phết sốt, cuộn, gói bánh.",
         "Đặt món đã xong lên quầy giao.",
         "Giao: cầm món từ quầy, mang tới đúng bàn và bấm E. Giao nhầm bàn sẽ bị từ chối.",
         "Giao từng phần: đơn có cả nước và bánh có thể giao nước trước; đơn chỉ tính tiền khi giao đủ.",
-        "Hết đêm lúc 24:00: bảng tổng kết ngày, rồi cửa hàng nhà cung cấp để mua nguyên liệu và nâng cấp.",
-    ])
-    table(["Phím", "Việc"], [
-        ("W A S D, chuột", "Di chuyển, nhìn quanh"), ("E hoặc chuột trái", "Dùng thứ đang ngắm vào"),
-        ("F hoặc chuột phải", "Dùng món đang cầm"), ("R", "Bước tiếp theo khi làm bánh"),
-        ("B", "Mua gấp nguyên liệu ở cửa hàng góc phố, giá gấp đôi, cách nhau 30 giây"),
-        ("V", "Đổi góc nhìn thứ nhất / thứ ba"), ("Esc", "Tạm dừng, chỉnh âm lượng và tốc độ chuột"),
-        ("F1", "Bảng ghi công"),
+        "Hết đêm lúc 24:00: bảng tổng kết ngày, rồi màn nhà cung cấp để mua nguyên liệu và nâng cấp.",
     ])
     figure("12_hud_dem_choi.png")
     figure("13_nhap_don.png")
-
-    doc.add_heading("3. Các hệ thống gameplay", 1)
-    doc.add_heading("3.1 Thực đơn và tiến trình sao", 2)
-    para("Uy tín tính bằng điểm, 100 điểm bằng một sao, tối đa 5 sao. Phục vụ tốt tăng điểm, khách bỏ đi làm giảm điểm. Càng nhiều sao càng mở thêm vị trà. Món cơ bản là Trà Olong - Chanh tươi; các vị khác là nhãn đơn riêng có tên và giá riêng, nhưng được pha ở cùng một trạm.")
-    table(["Mở khóa", "Món", "Giá"], MENU)
-    doc.add_heading("3.2 Tiền, giá bán và chất lượng", 2)
+    h3("3.2.2. Điều khiển")
+    table(["Phím", "Việc"], KEYS, [4.5, 10.5], "Các phím điều khiển")
+    h3("3.2.3. Thực đơn và tiến trình sao")
+    para("Uy tín tính bằng điểm, 100 điểm bằng một sao, tối đa 5 sao. Phục vụ tốt tăng điểm, khách bỏ đi làm giảm điểm. Càng nhiều sao càng mở thêm vị trà. Món cơ bản là Trà Olong - Chanh tươi; các vị khác có tên và giá riêng nhưng được pha ở cùng một trạm. Trên thẻ đơn, bánh hiện với tên ngắn \"Lăn Truyền Thống\".")
+    table(["Mở khóa", "Món", "Giá"], MENU, [2.5, 9.0, 3.5], "Thực đơn và mức sao mở khóa", center_cols=(0, 2))
+    h3("3.2.4. Tiền, giá bán và chất lượng")
     para("Giá mỗi món lấy từ thực đơn. Chất lượng món chia ba bậc (Kém, Tốt, Hoàn hảo) và ảnh hưởng tới số tiền nhận. Phục vụ nhanh, khi khách còn nhiều kiên nhẫn, được cộng thêm tiền. Số tiền được làm tròn tới 500đ.")
-    doc.add_heading("3.3 Kho nguyên liệu và nhà cung cấp", 2)
-    para("Đá, thạch, bột và giấy gói có sức chứa giới hạn. Hết nguyên liệu thì khách đang chờ món đó bỏ đi. Cuối ngày người chơi vào màn nhà cung cấp, thấy dự báo đêm sau, kéo thẻ nguyên liệu và nâng cấp vào giỏ mua. Giữa đêm có thể bấm B để mua gấp 5 đơn vị của thứ đang thiếu nhất, giá gấp đôi.")
+    h3("3.2.5. Kho nguyên liệu và nhà cung cấp")
+    para("Đá, thạch, bột và giấy gói có sức chứa giới hạn. Hết nguyên liệu thì khách đang chờ món đó bỏ đi. Cuối ngày người chơi vào màn nhà cung cấp: mua nguyên liệu theo gói 10 (đá 5.000đ, thạch 10.000đ, bột bánh 20.000đ, giấy gói 5.000đ), mua nâng cấp bằng nút Mua hoặc kéo thẻ vào giỏ mua, chọn độ khó và xem trước đêm sau (sự kiện, mục tiêu, món sắp mở). Giữa đêm có thể bấm B để mua gấp 5 đơn vị của thứ đang thiếu nhất, giá gấp đôi.")
     figure("14_nha_cung_cap.png")
-    doc.add_heading("3.4 Nâng cấp", 2)
-    table(["Nâng cấp", "Tác dụng", "Giá"], UPGRADES)
-    doc.add_heading("3.5 Khách hàng", 2)
+    h3("3.2.6. Nâng cấp")
+    table(["Nâng cấp", "Tác dụng", "Cần", "Giá"], UPGRADES, [3.6, 7.0, 1.8, 2.6], "Các nâng cấp của quầy", center_cols=(2,))
+    h3("3.2.7. Khách hàng")
     para("Mỗi khách thuộc một loại, quyết định độ kiên nhẫn và mức trả. Thanh kiên nhẫn cạn thì khách bỏ đi. Nhà phê bình chỉ xuất hiện từ 3 sao.")
-    table(["Loại khách", "Kiên nhẫn", "Mức trả hoặc ghi chú"], CUSTOMERS)
+    table(["Loại khách", "Kiên nhẫn", "Mức trả hoặc ghi chú"], CUSTOMERS, [4.2, 3.6, 7.2], "Các loại khách")
     para("Chuỗi phục vụ: phục vụ liên tiếp các khách mà món không bị Kém và khách còn ít nhất 1/3 kiên nhẫn thì mỗi đơn sau được cộng thêm 5% giá, tối đa 25%. Một món Kém, bán chậm hoặc khách bỏ đi sẽ làm chuỗi về 0. Mỗi đêm mới tính lại từ đầu.")
-    doc.add_heading("3.6 Sự kiện đêm, mục tiêu ngày và độ khó", 2)
-    table(["Sự kiện", "Ảnh hưởng"], NIGHTS)
-    para("Mỗi ngày có một mục tiêu số khách cần phục vụ, với tỉ lệ phục vụ tối thiểu 70%, đạt thì nhận thưởng. Có ba mức độ khó: Chill, Normal, Rush.")
+    h3("3.2.8. Sự kiện đêm, mục tiêu ngày và độ khó")
+    table(["Sự kiện", "Ảnh hưởng"], NIGHTS, [3.6, 11.4], "Các sự kiện đêm")
+    para("Mỗi ngày có một mục tiêu số khách cần phục vụ, với tỉ lệ phục vụ tối thiểu 70%, đạt thì nhận thưởng. Có ba mức độ khó: Chill, Normal, Rush. Hình dưới là bảng tổng kết của một đêm nhóm bỏ qua bằng phím F9 khi chưa phục vụ đơn nào, nên các con số bằng 0.")
     figure("15_tong_ket_ngay.png")
-
-    doc.add_heading("4. Kiến trúc kỹ thuật", 1)
-    para("Mã được chia thành " + str(stat["asmdef"]) + " assembly (asmdef), mỗi module một assembly, tổng cộng " + str(stat["scripts"]) + " file C# và khoảng " + f"{stat['lines']:,}".replace(",", ".") + " dòng trong thư mục Scripts. Nguyên tắc chính:")
+    h2("3.3. Thiết kế kiến trúc")
+    para("Mã được chia thành " + str(stat["asmdef"]) + " assembly (asmdef), mỗi module một assembly. Nguyên tắc chính:")
     bullets([
-        "Logic nghiệp vụ viết bằng C# thuần, không dính MonoBehaviour: dịch vụ đơn hàng, pha chế, làm bánh, giá, kho, uy tín, nâng cấp, kéo thả, AI động vật. Nhờ vậy test được bằng NUnit mà không cần bấm Play.",
+        "Logic nghiệp vụ viết bằng C# thuần, không phụ thuộc MonoBehaviour: dịch vụ đơn hàng, pha chế, làm bánh, giá, kho, uy tín, nâng cấp, kéo thả, AI động vật. Nhờ vậy test được bằng NUnit mà không cần bấm Play.",
         "Các phần giao tiếp qua bus sự kiện (IEventBus) với sự kiện dạng readonly struct, và đồng hồ trừu tượng IGameClock (đồng hồ thật khi chạy, đồng hồ giả khi test).",
-        "Lớp MonoBehaviour mỏng, chỉ nối dữ liệu với cảnh. Mọi dịch vụ được đăng ký và nối dây ở một chỗ: TramChanhMainBootstrap.",
+        "Lớp MonoBehaviour mỏng, chỉ nối dữ liệu với cảnh. Mọi dịch vụ được đăng ký và nối với nhau ở một chỗ: TramChanhMainBootstrap.",
         "Dữ liệu (giá, thực đơn, chữ hiển thị) nằm trong ScriptableObject và bảng chuỗi, không viết cứng.",
-        "Tài liệu kiến trúc chi tiết: Docs/ARCHITECTURE.md, Docs/ORDER_SYSTEM.md, Docs/INTERACTION_SYSTEM.md.",
     ])
+    para("Tài liệu kiến trúc chi tiết nằm trong kho mã: Docs/ARCHITECTURE.md, Docs/ORDER_SYSTEM.md, Docs/INTERACTION_SYSTEM.md.")
 
-    doc.add_heading("5. Đồ họa và giao diện", 1)
-    para("Dự án dùng Universal Render Pipeline với khử răng cưa MSAA, bóng mềm và SSAO, tỉ lệ 1 đơn vị Unity bằng 1 mét. Vật liệu PBR có normal map vi chi tiết. Nhân vật dựng rig và animation tư thế ngồi, đi bộ, lái xe máy. Giao diện dựng bằng UI Toolkit với bộ kiểu dùng chung (UiStyle, HudTheme): thẻ nền xanh trà, viền cam, bo góc, nút có trạng thái rê chuột.")
+    # ---------------- chương 4
+    h1("CHƯƠNG 4. XÂY DỰNG GAME VÀ KIỂM THỬ")
+    h2("4.1. Cấu trúc thư mục và tổ chức mã nguồn")
+    para("Toàn bộ nội dung game nằm trong thư mục Assets/TramChanh. Thư mục Scripts có " + str(stat["scripts"]) + " file C# với khoảng " + f"{stat['lines']:,}".replace(",", ".") + " dòng, chia theo module như bảng dưới. Số file được đếm trực tiếp từ kho mã.")
+    table(["Module", "Số file", "Nội dung"], [(m, module_count(m), desc) for m, desc in SCRIPT_MODULES], [3.0, 2.0, 10.0],
+          "Các module mã nguồn trong Assets/TramChanh/Scripts", 11, center_cols=(1,))
+    h2("4.2. Đồ họa và bối cảnh phố đêm")
+    para("Quầy được dựng theo ảnh quầy thật của chủ quán: bếp nướng bánh, khay thạch, giấy gói, thùng đá và quầy giao. Vật liệu dùng PBR có normal map vi chi tiết. Con phố dài 500 m có nhà phố, cây, cột đèn, xe máy và ô tô chạy trên đường.")
     figure("11_mat_quay.png")
+    figure("18_pho_giua.png")
+    para("Hai đầu phố có địa hình Terrain (Bài 3) dựng bằng TerrainBuilder. Trong ảnh chụp ở đầu phố phía đông, dãy nhà cao vẫn chắn ngang cuối đường nên chưa nhìn thấy địa hình phía sau (xem phần hạn chế).")
+    figure("19_dau_pho.png")
+    para("Mưa, vũng nước bắn tóe và hơi nước dùng hệ thống hạt (Bài 7). Phím F5 bật hoặc tắt mưa để trình diễn.")
+    figure("20_phuong_tien_mua.png")
+    h2("4.3. Nhân vật và khách hàng")
+    para("Nhân vật được dựng rig và có hoạt ảnh tư thế ngồi, đi bộ và lái xe máy. Khách ngồi ghế đẩu ở bàn nhựa bên đường; khách đi xe máy tấp vào lề để mua mang đi.")
     figure("16_khach_ngoi_ghe.png")
     figure("17_nguoi_lai_xe.png")
-    figure("18_pho_giua.png")
-    figure("21_menu_cai_dat.png", 11)
-
-    doc.add_heading("6. Đối chiếu với nội dung môn học (Bài 3 đến Bài 8)", 1)
-    table(["Bài", "Nội dung", "Nơi thể hiện trong mã"], LESSONS)
-    figure("19_dau_pho.png")
+    h2("4.4. Giao diện người dùng")
+    para("Giao diện dựng bằng UI Toolkit với bộ kiểu dùng chung (UiStyle, HudTheme): thẻ nền xanh trà, viền cam, bo góc, nút có trạng thái rê chuột. Menu tạm dừng có thanh trượt âm lượng (tổng, hiệu ứng, nền) và tốc độ xoay chuột; cài đặt được lưu lại giữa các lần chơi.")
+    figure("21_menu_cai_dat.png", 14)
     para("Phím trình diễn F5 đến F9 (PresentationDemoHotkeys.cs) giúp bật nhanh mưa, đổi sự kiện đêm, hiện nhãn AI động vật, thử vật lý treo và rác, mở tổng kết ngày.")
-
-    doc.add_heading("7. Kiểm thử và chất lượng", 1)
-    para("Số liệu tĩnh được đếm trực tiếp từ mã nguồn; kết quả chạy do người chạy Unity điền vào Docs/BaoCao/so_lieu.json.")
+    h2("4.5. Kiểm thử và đánh giá")
+    para("Số liệu tĩnh được đếm trực tiếp từ mã nguồn; kết quả chạy do người chạy Unity ghi vào Docs/BaoCao/so_lieu.json. Một test có tham số (TestCase) chạy nhiều lần nên số test chạy thật có thể lớn hơn số đếm tĩnh.")
     table(["Hạng mục", "Kết quả"], [
         ("File test", str(stat["test_files"])),
         ("Số test khai báo, EditMode (đếm tĩnh)", str(stat["editmode"])),
@@ -262,34 +648,58 @@ def build_docx(stat, d):
         ("art_contract_audit.py", val(d["audit_ket_qua"])),
         ("static_preflight.py", val(d["preflight_ket_qua"])),
         ("building_cube_check.py", val(d["building_cube_ket_qua"])),
-        ("Hiệu năng (Profiler / Stats)", val(d["fps_ghi_chu"])),
-    ])
-    para("Số test đếm tĩnh có thể lệch số chạy thật vì một test có tham số (TestCase) chạy nhiều lần.", italic=True)
+        ("Hiệu năng", val(d["fps_ghi_chu"])),
+    ], [7.0, 8.0], "Kết quả kiểm thử")
+    if d.get("ghi_chu_choi_thu"):
+        para("Ghi chú khi chơi thử: " + str(d["ghi_chu_choi_thu"]))
 
-    doc.add_heading("8. Cách làm việc nhóm", 1)
+    # ---------------- kết luận
+    h1("KẾT LUẬN")
+    h2("1. Kết quả đạt được")
     bullets([
-        "Chủ quán cung cấp thực đơn, giá, ảnh tham chiếu và bảng hiệu. Mọi món, tên, logo đều từ chủ quán, không tự thêm.",
-        "Mã gameplay và rà soát do một vai trò phụ trách; mô hình và hình ảnh do một vai trò khác phụ trách; một máy chạy Unity thật để kiểm tra.",
-        "Quy tắc chung nằm trong AGENTS.md: làm trên nhánh riêng, không ghi đè lịch sử, báo cáo kèm bằng chứng (ảnh chụp thật, nội dung kết quả test), tài sản bên ngoài phải ghi giấy phép trong Docs/Reference/ASSET_LICENSES.md.",
-        "Công cụ có hỗ trợ của trợ lý AI trong viết mã và dựng tài sản; mọi thay đổi vẫn qua rà soát và kiểm tra trước khi gộp. Chi tiết quy trình: Docs/Reference/TramChanh_AI_GameDev_Workflow.md.",
+        "Game chơi được trong cảnh chính với vòng chơi một đêm đầy đủ: nhận đơn, pha trà, làm bánh, giao món, tổng kết ngày và nhà cung cấp.",
+        "Tiến trình qua nhiều đêm với tiền, kho, 6 nâng cấp, 5 mức sao mở vị trà, 5 loại khách và 6 loại sự kiện đêm.",
+        "Bối cảnh phố đêm 500 m có khách ngồi bàn, khách đi xe máy, người đi đường, mưa và địa hình Terrain ở hai đầu phố.",
+        "Mã nguồn chia " + str(stat["asmdef"]) + " assembly, logic tách khỏi MonoBehaviour, có bộ test EditMode và PlayMode.",
     ])
+    h2("2. Hạn chế và hướng phát triển")
+    bullets(LIMITS)
 
-    doc.add_heading("9. Hạn chế và hướng phát triển", 1)
-    bullets([
-        "Cân bằng giá, độ khó và nhịp khách chưa được chỉnh sau khi chủ quán chơi nhiều đêm; hiện là bản chơi thử.",
-        "Topping thạch (thêm 5.000đ) cần giao diện chọn món nên chưa làm.",
-        "Cốc và túi trà chưa đổi màu theo vị; hiện chỉ có chấm màu ở thẻ đơn.",
-        "Chỉ có thực đơn chủ quán đã duyệt (trà Olong các vị, bánh lăn Truyền Thống); các vị bánh và cỡ bánh khác chờ chủ quán duyệt.",
-        "Bài kiểm tra tĩnh static_preflight.py báo FAIL ở 8 tham chiếu GUID tới gói URP, vì các gói này nằm ngoài repo (cache của Unity); cần ghi vào Automation/preflight_external_guids.txt hoặc kiểm tra trên máy có Unity.",
-        "Số liệu chạy thật của Unity (EditMode, PlayMode, Profiler) cần được điền trước khi nộp.",
-    ])
+    h1("TÀI LIỆU THAM KHẢO")
+    for i, ref in enumerate(REFERENCES):
+        para("[" + str(i + 1) + "] " + ref, indent=False)
 
-    doc.add_heading("Phụ lục: tài liệu trong repo", 1)
-    bullets(["README.md: cách chơi, mở project, kiểm tra chất lượng", "Docs/Design/GAMEPLAY_DESIGN.md, ROADMAP.md: thiết kế gameplay và lộ trình",
-             "Docs/QA/PLAYTEST_CHECKLIST.md: danh sách kiểm tra khi chơi thử", "Docs/HUONG_DAN_BAO_CAO_NHOM.md: kịch bản bảo vệ, câu hỏi vấn đáp",
-             "Docs/Design/COURSE_*.md: tài liệu từng bài trong môn học"])
+    h1("PHỤ LỤC")
+    rich([("Phân công công việc", True)], indent=True)
+    table(["Họ tên", "Công việc"], [(m["ho_ten"] + ("\n(" + m["vai_tro"] + ")" if m["vai_tro"] else "") + "\n" + m["mssv"],
+                                     "\n".join("- " + c for c in m["cong_viec"])) for m in mem], [4.5, 10.5], "Bảng phân công công việc")
+    rich([("Tài liệu trong kho mã", True)], indent=True)
+    bullets(["README.md: cách chơi, mở project, kiểm tra chất lượng",
+             "Docs/Design/GAMEPLAY_DESIGN.md, ROADMAP.md: thiết kế gameplay và lộ trình",
+             "Docs/QA/PLAYTEST_CHECKLIST.md: danh sách kiểm tra khi chơi thử",
+             "Docs/HUONG_DAN_BAO_CAO_NHOM.md: kịch bản bảo vệ, câu hỏi vấn đáp",
+             "Docs/Design/COURSE_*.md: tài liệu từng bài trong học phần"])
     path = OUT / "BaoCao_TramChanh.docx"
     doc.save(path); return path
+
+
+def compact_jpeg(path, width=1600, quality=85):
+    """The report embeds a 1600 px JPEG copy of each screenshot so the .docx stays small; the PNG in hinh/ is the original."""
+    import tempfile
+    from PIL import Image
+    out = Path(tempfile.gettempdir()) / "baocao_jpeg" / (Path(path).stem + ".jpg")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.save(out, "JPEG", quality=quality, optimize=True)
+    return out
+
+
+def module_count(name):
+    base = ROOT / "Assets/TramChanh/Scripts" / name
+    return len(list(base.rglob("*.cs"))) if base.exists() else 0
 
 # ------------------------------------------------------------------ PPTX
 def build_pptx(stat, d):
@@ -331,7 +741,7 @@ def build_pptx(stat, d):
             from PIL import Image
             iw, ih = Image.open(p).size; sc = min(w / iw, h / ih)
             pw, ph = iw * sc, ih * sc
-            s.shapes.add_picture(str(p), Inches(x + (w - pw) / 2), Inches(y), Inches(pw), Inches(ph))
+            s.shapes.add_picture(str(compact_jpeg(p)), Inches(x + (w - pw) / 2), Inches(y), Inches(pw), Inches(ph))
             if "ảnh cũ" in cap: text(s, "ảnh cũ, chưa chụp lại", x, y + ph + 0.02, w, 0.3, 10, C["dim"], align=PP_ALIGN.CENTER)
         else:
             b = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)); b.fill.solid(); b.fill.fore_color.rgb = C["dark"]; b.line.color.rgb = C["dim"]
@@ -351,7 +761,7 @@ def build_pptx(stat, d):
     image(s, "20_phuong_tien_mua.png", 6.9, 1.3, 5.9, 3.5)
     text(s, "TRẠM CHANH", 0.8, 1.7, 6.2, 1.2, 60, C["gold"], bold=True)
     text(s, "Game mô phỏng quầy trà chanh và bánh lăn nướng vỉa hè trên phố đêm", 0.8, 3.0, 6.0, 1.2, 22)
-    text(s, ["Phát triển Ứng dụng Game Nâng cao", "Unity 6 · Universal Render Pipeline", d["nhom"] + " · " + ", ".join(d["thanh_vien"])], 0.8, 5.2, 11.5, 1.5, 15, C["dim"])
+    text(s, ["Phát triển Ứng dụng Game Nâng cao", "Unity 6 · Universal Render Pipeline", d["nhom"] + " · " + ", ".join(m["ho_ten"] for m in members(d))], 0.8, 5.2, 11.5, 1.5, 15, C["dim"])
     # 2 idea
     s = slide("Ý tưởng", "Nêu bối cảnh: phố đêm Việt Nam dài 500 m, mở cửa 18:00 đến 24:00. Nhấn mạnh thực đơn và bảng hiệu là của chủ quán thật.")
     image(s, "10_quay_nhin_tu_pho.png", 0.7, 1.6, 7.2, 4.6)
@@ -373,7 +783,7 @@ def build_pptx(stat, d):
     # 5 management
     s = slide("Quản lý quầy: tiền, kho, nâng cấp", "Hết nguyên liệu thì khách bỏ đi. Cuối ngày vào nhà cung cấp kéo thẻ vào giỏ. Giữa đêm bấm B mua gấp, giá gấp đôi.")
     image(s, "14_nha_cung_cap.png", 0.7, 1.6, 6.0, 3.6)
-    table(s, ["Nâng cấp", "Giá"], [(u[0] + ": " + u[1], u[2]) for u in UPGRADES], 7.0, 1.6, 5.8, [4.7, 1.1], 12, 0.62)
+    table(s, ["Nâng cấp", "Giá"], [(u[0] + " (" + u[2] + "): " + u[1], u[3]) for u in UPGRADES], 7.0, 1.6, 5.8, [4.7, 1.1], 12, 0.62)
     # 6 customers
     s = slide("Khách hàng và sự kiện đêm", "Năm loại khách, sáu loại sự kiện. Nhà phê bình xuất hiện từ 3 sao; chuỗi phục vụ thưởng tới 25%.")
     table(s, ["Khách", "Kiên nhẫn", "Mức trả"], CUSTOMERS[:4], 0.7, 1.6, 6.2, [2.8, 1.8, 1.6], 14, 0.5)
@@ -414,7 +824,7 @@ def build_pptx(stat, d):
     # 14 limits
     s = slide("Hạn chế và hướng phát triển", "Nói thẳng những gì chưa làm. Đây là điểm cộng về sự trung thực.")
     card(s, 0.7, 1.6, 5.9, 4.6, "Chưa làm", ["Cân bằng giá và độ khó sau khi chủ quán chơi nhiều đêm", "Topping thạch +5.000đ", "Cốc và túi trà đổi màu theo vị", "Các vị bánh và cỡ bánh khác, chờ chủ quán duyệt"], 18, 15)
-    card(s, 6.8, 1.6, 5.9, 4.6, "Cần xác nhận trước khi nộp", ["Kết quả EditMode và PlayMode chạy thật trong Unity", "Số liệu hiệu năng từ Profiler", "static_preflight báo FAIL vì tham chiếu gói URP nằm ngoài repo"], 18, 15)
+    card(s, 6.8, 1.6, 5.9, 4.6, "Lỗi còn thấy trong bản hiện tại", ["Dãy nhà cao chắn cuối đường ở hai đầu phố", "Chữ một số biển hiệu bị lật ngược", "static_preflight báo FAIL vì tham chiếu gói URP nằm ngoài repo", "FPS chưa đo trong bản build"], 18, 15)
     # 15 thanks
     s = slide(notes="Cảm ơn và mời câu hỏi. Chuẩn bị 16 câu hỏi trong Docs/HUONG_DAN_BAO_CAO_NHOM.md.")
     text(s, "Cảm ơn thầy cô đã lắng nghe", 0.8, 2.6, 11.7, 1.2, 44, C["gold"], bold=True, align=PP_ALIGN.CENTER)

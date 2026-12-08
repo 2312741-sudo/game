@@ -1,1 +1,53 @@
-{}
+{
+  "editmode_ket_qua": "1056 đạt, 0 lỗi, 0 bỏ qua (Passed, 32,4 giây)",
+  "playmode_ket_qua": "76 đạt, 0 lỗi, 0 bỏ qua (Passed, 13,1 giây)",
+  "audit_ket_qua": "339 kiểm tra đạt, 38 cảnh báo đã biết, 0 FAIL: PASS",
+  "preflight_ket_qua": "FAIL: 8 tham chiếu GUID tới gói URP nằm ngoài repo (cả 8 đều có trong Library/PackageCache)",
+  "building_cube_ket_qua": "12 mesh, 0 lỗi",
+  "fps_ghi_chu": "Chưa đo được FPS chính xác: Unity Editor chạy nền nên bị hạ tốc. Frame Timing trong Editor: CPU luồng chính 8,5 ms, GPU 5,8 ms mỗi khung, Mac14,9 (Apple M2 Pro), hình 1920x1080",
+  "ghi_chu_choi_thu": null,
+  "nhom": "Nhóm trưởng: Nguyễn Thanh Tâm",
+  "giang_vien": "Thái Duy Quý",
+  "thanh_vien": [
+    {
+      "ho_ten": "Nguyễn Thanh Tâm",
+      "mssv": "2312741",
+      "email": "2312741@dlu.edu.vn",
+      "vai_tro": "nhóm trưởng, làm chính",
+      "cong_viec": [
+        "Lên ý tưởng, thiết kế cách chơi và tiến trình nhiều đêm (tiền, kho, sao, nâng cấp, sự kiện đêm)",
+        "Thiết kế kiến trúc mã theo module (asmdef), bus sự kiện, khởi tạo cảnh TramChanhMainBootstrap",
+        "Viết mã gameplay: đơn hàng, pha trà, làm bánh, giá bán, kho nguyên liệu, uy tín, khách hàng, nhà cung cấp",
+        "Dựng giao diện UI Toolkit: HUD, khung nhập đơn, tổng kết ngày, nhà cung cấp, menu tạm dừng",
+        "Quản lý kho mã Git, rà soát và gộp phần việc của nhóm",
+        "Tổng hợp báo cáo và bài thuyết trình"
+      ]
+    },
+    {
+      "ho_ten": "Võ Công Vinh",
+      "mssv": "2312800",
+      "email": "2312800@dlu.edu.vn",
+      "vai_tro": "",
+      "cong_viec": [
+        "Phác thảo ý tưởng và bố cục quầy theo ảnh quán thật của chủ quán",
+        "Dựng mô hình quầy và dụng cụ: bếp nướng bánh, khay thạch, thùng đá, giấy gói, quầy giao",
+        "Làm bảng hiệu và bảng thực đơn theo mẫu của chủ quán",
+        "Làm vật liệu, texture PBR cho quầy và dụng cụ",
+        "Sắp xếp trạm pha trà, trạm bánh và các điểm tương tác trên quầy, kiểm tra vật thể chồng lấn"
+      ]
+    },
+    {
+      "ho_ten": "Nguyễn Đức Tín",
+      "mssv": "2312774",
+      "email": "2312774@dlu.edu.vn",
+      "vai_tro": "",
+      "cong_viec": [
+        "Viết và chạy kiểm thử EditMode, PlayMode trong Unity Test Runner",
+        "Chơi thử từng đêm, ghi lại lỗi và kiểm tra lại sau khi sửa",
+        "Dựng cảnh ngoài quầy: con phố 500 m, nhà phố, cây, cột đèn, bàn ghế khách",
+        "Làm địa hình hai đầu phố, hiệu ứng mưa và hơi nước",
+        "Đặt người đi đường, xe máy và động vật trên phố"
+      ]
+    }
+  ]
+}
