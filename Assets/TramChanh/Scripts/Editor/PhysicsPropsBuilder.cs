@@ -192,7 +192,8 @@ namespace TramChanh.EditorTools
             try
             {
                 Rigidbody anchor = MakeAnchor(root);
-                const float drop = 0.5f;
+                const float drop = 0.45f;
+                const float cordRest = drop - 0.09f;
 
                 GameObject bulb = new GameObject("Bulb");
                 bulb.transform.SetParent(root.transform, false);
@@ -207,18 +208,19 @@ namespace TramChanh.EditorTools
 
                 Rigidbody body = bulb.AddComponent<Rigidbody>();
                 body.mass = 0.3f;
-                body.linearDamping = 0.2f;
-                body.angularDamping = 0.5f;
+                body.linearDamping = 0.6f;
+                body.angularDamping = 2.5f;
                 body.interpolation = RigidbodyInterpolation.Interpolate;
 
                 var spring = bulb.AddComponent<SpringJoint>();
                 spring.connectedBody = anchor;
-                spring.autoConfigureConnectedAnchor = true;   // connected anchor = the root point; rest length = the 0.5 m drop
-                spring.anchor = Vector3.zero;
-                spring.spring = 40f;                          // N/m: sags about m*g/k = 0.3*9.81/40 = 7 cm
-                spring.damper = 4f;                           // kills the bounce within a couple of seconds
-                spring.minDistance = drop;
-                spring.maxDistance = drop;
+                spring.autoConfigureConnectedAnchor = false;
+                spring.connectedAnchor = Vector3.zero;
+                spring.anchor = new Vector3(0f, 0.09f, 0f);
+                spring.spring = 60f;
+                spring.damper = 6f;
+                spring.minDistance = cordRest;
+                spring.maxDistance = cordRest;
                 spring.tolerance = 0.025f;
                 spring.enableCollision = false;
                 spring.breakForce = Mathf.Infinity;
@@ -228,8 +230,15 @@ namespace TramChanh.EditorTools
                 GameObject cord = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 cord.name = "Cord";
                 cord.transform.SetParent(root.transform, false);
+                cord.transform.localPosition = new Vector3(0f, -cordRest * 0.5f, 0f);
+                cord.transform.localScale = new Vector3(0.01f, cordRest * 0.5f, 0.01f);
+                cord.layer = bulb.layer;
                 UnityEngine.Object.DestroyImmediate(cord.GetComponent<Collider>());
-                ApplyVisualMaterial(cord);
+                Material cordMat = LoadMat("MAT_Stall_DarkFrame");
+                if (cordMat != null) { cord.GetComponent<Renderer>().sharedMaterial = cordMat; }
+                else { ApplyVisualMaterial(cord); }
+                var cordRenderer = cord.GetComponent<MeshRenderer>();
+                if (cordRenderer != null) { cordRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
                 Component rope = AddProps(cord, "JointRopeVisual");
                 if (rope != null)
                 {
@@ -308,7 +317,7 @@ namespace TramChanh.EditorTools
             if (emission.maxColorComponent > 0f)
             {
                 mat.EnableKeyword("_EMISSION");
-                mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+                mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
                 mat.SetColor("_EmissionColor", emission);
             }
             EditorUtility.SetDirty(mat);

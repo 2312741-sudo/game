@@ -9,37 +9,34 @@ namespace TramChanh.UI.Hud
     public enum StageTone { Waiting, Working, Ready, Done, Failed }
 
     /// <summary>
-    /// The single style source of the in-game HUD (order list, held item, toast, notice, prompt, clock readout).
-    /// Colours come from <see cref="UiStyle"/> (tea green card, orange edge, lime gold) so the HUD, the toast and
-    /// the prompt look alike and match the menus. Presentation only: no game logic and no text.
+    /// Modern smoked-glass HUD style tokens shared across orders, held-item card, toast banners, clock readout,
+    /// prompts, and crosshair. Presentation only: zero game logic.
     /// </summary>
     public static class HudTheme
     {
-        // Font sizes (px). One scale for every HUD element.
-        public const float TitleSize = 17f;
-        public const float BodySize = 15f;
-        public const float SmallSize = 13f;
-        public const float ReadoutSize = 20f;
-        public const float PromptSize = 22f;
-        public const float ReasonSize = 16f;
+        public const float TitleSize = 15.5f;
+        public const float BodySize = 14f;
+        public const float SmallSize = 12f;
+        public const float ReadoutSize = 18.5f;
+        public const float PromptSize = 19.5f;
+        public const float ReasonSize = 14.5f;
 
-        // Layout (px). Right column starts below the [F1] hint, left column below the controls legend.
-        public const float Margin = 20f;
-        public const float LeftColumnTop = 56f;
-        public const float RightColumnTop = 56f;
-        public const float NoticeTop = 64f;
+        public const float Margin = 18f;
+        public const float LeftColumnTop = 58f;
+        public const float RightColumnTop = 58f;
+        public const float NoticeTop = 66f;
 
         public static readonly Color Text = UiStyle.Cream;
         public static readonly Color TextDim = UiStyle.Dim;
         public static readonly Color Hint = UiStyle.Gold;
         public static readonly Color Edge = UiStyle.Orange;
-        public static readonly Color PrimaryCard = new Color(0.95f, 0.48f, 0.10f, 0.22f);
-        public static readonly Color PlainCard = new Color(1f, 1f, 1f, 0.06f);
-        public static readonly Color Reason = new Color(1f, 0.70f, 0.52f, 1f);
-        public static readonly Color ReasonFill = new Color(0.55f, 0.15f, 0.10f, 0.55f);
-        public static readonly Color ToastGood = new Color(0.10f, 0.42f, 0.22f, 0.92f);
-        public static readonly Color ToastBad = new Color(0.55f, 0.15f, 0.10f, 0.92f);
-        public static readonly Color Track = new Color(1f, 1f, 1f, 0.15f);
+        public static readonly Color PrimaryCard = new Color(0.96f, 0.50f, 0.12f, 0.18f);
+        public static readonly Color PlainCard = new Color(1f, 1f, 1f, 0.045f);
+        public static readonly Color Reason = new Color(1f, 0.72f, 0.55f, 1f);
+        public static readonly Color ReasonFill = new Color(0.55f, 0.14f, 0.10f, 0.62f);
+        public static readonly Color ToastGood = new Color(0.08f, 0.34f, 0.22f, 0.94f);
+        public static readonly Color ToastBad = new Color(0.48f, 0.12f, 0.10f, 0.94f);
+        public static readonly Color Track = new Color(1f, 1f, 1f, 0.12f);
 
         public static StageTone ToneFor(OrderStatus status)
         {
@@ -65,9 +62,9 @@ namespace TramChanh.UI.Hud
         {
             switch (tone)
             {
-                case StageTone.Ready: return new Color(0.30f, 0.80f, 0.35f, 1f);
-                case StageTone.Done: return new Color(0.55f, 0.70f, 0.60f, 1f);
-                case StageTone.Failed: return new Color(0.90f, 0.25f, 0.18f, 1f);
+                case StageTone.Ready: return new Color(0.24f, 0.84f, 0.44f, 1f);
+                case StageTone.Done: return new Color(0.52f, 0.72f, 0.64f, 1f);
+                case StageTone.Failed: return new Color(0.94f, 0.26f, 0.20f, 1f);
                 case StageTone.Working: return Edge;
                 default: return UiStyle.Gold;
             }
@@ -77,9 +74,9 @@ namespace TramChanh.UI.Hud
         {
             switch (level)
             {
-                case PatienceLevel.Danger: return new Color(0.90f, 0.20f, 0.15f, 0.95f);
-                case PatienceLevel.Warning: return new Color(0.98f, 0.65f, 0.10f, 0.95f);
-                default: return new Color(0.30f, 0.80f, 0.35f, 0.95f);
+                case PatienceLevel.Danger: return new Color(0.94f, 0.22f, 0.18f, 0.96f);
+                case PatienceLevel.Warning: return new Color(0.98f, 0.68f, 0.14f, 0.96f);
+                default: return new Color(0.24f, 0.84f, 0.44f, 0.96f);
             }
         }
 
@@ -89,6 +86,7 @@ namespace TramChanh.UI.Hud
         {
             var label = new Label();
             label.pickingMode = PickingMode.Ignore;
+            label.AddToClassList("tc-text-shadow");
             label.style.fontSize = size;
             label.style.color = color;
             label.style.whiteSpace = WhiteSpace.Normal;
@@ -96,71 +94,67 @@ namespace TramChanh.UI.Hud
             return label;
         }
 
-        /// <summary>A HUD side panel: the shared card, absolute, never catches the pointer.</summary>
+        /// <summary>Smoked-glass HUD card, absolute positioned, pointer-transparent.</summary>
         public static VisualElement NewPanel(float width)
         {
             var panel = new VisualElement();
             panel.pickingMode = PickingMode.Ignore;
             panel.style.position = Position.Absolute;
             panel.style.width = width;
-            UiStyle.MakeCard(panel, 12f, 9f);
+            UiStyle.MakeCard(panel, 14f, 12f);
             return panel;
         }
 
-        /// <summary>The order toast and the top notice share this: centred, rounded, white edge, bold.</summary>
         public static void StyleToast(Label label, float width, bool positive)
         {
             label.pickingMode = PickingMode.Ignore;
+            label.AddToClassList("tc-text-shadow");
             label.style.position = Position.Absolute;
             label.style.left = Length.Percent(50f);
             label.style.width = width;
             label.style.marginLeft = -width * 0.5f;
-            label.style.fontSize = 22f;
+            label.style.fontSize = 19f;
             label.style.color = Color.white;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
             label.style.unityTextAlign = TextAnchor.MiddleCenter;
             label.style.whiteSpace = WhiteSpace.Normal;
-            label.style.paddingTop = 9f; label.style.paddingBottom = 9f;
-            label.style.paddingLeft = 14f; label.style.paddingRight = 14f;
-            UiStyle.Round(label, 14f);
-            UiStyle.Border(label, new Color(1f, 1f, 1f, 0.35f), 1.5f);
+            label.style.paddingTop = 10f; label.style.paddingBottom = 10f;
+            label.style.paddingLeft = 18f; label.style.paddingRight = 18f;
+            UiStyle.Round(label, 12f);
+            UiStyle.Border(label, new Color(1f, 1f, 1f, 0.24f), 1f);
             label.style.backgroundColor = ToastColor(positive);
         }
 
-        /// <summary>The clock / money / star line at the top centre.</summary>
+        /// <summary>Top-center smoked-glass capsule for game clock, weather, reputation stars, and daily goal.</summary>
         public static void StyleReadout(Label label)
         {
             label.pickingMode = PickingMode.Ignore;
+            label.AddToClassList("tc-text-shadow");
             label.style.position = Position.Absolute;
-            label.style.top = 14f;
+            label.style.top = 12f;
             label.style.left = Length.Percent(50f);
-            label.style.width = 580f;
-            label.style.marginLeft = -290f;
+            label.style.width = 620f;
+            label.style.marginLeft = -310f;
             label.style.fontSize = ReadoutSize;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
             label.style.color = UiStyle.Gold;
             label.style.unityTextAlign = TextAnchor.MiddleCenter;
-            label.style.backgroundColor = UiStyle.Card;
-            UiStyle.Border(label, UiStyle.CardEdge, 1.5f);
-            UiStyle.Round(label, 18f);
-            label.style.paddingTop = 5f; label.style.paddingBottom = 5f;
+            UiStyle.MakePill(label, 9f, 20f);
         }
 
-        /// <summary>Small corner chip (controls legend, [F1] hint).</summary>
+        /// <summary>Compact translucent corner pill (controls legend, [H]/[F1] shortcuts).</summary>
         public static void StyleChip(Label label, float size)
         {
             label.pickingMode = PickingMode.Ignore;
+            label.AddToClassList("tc-text-shadow");
             label.style.position = Position.Absolute;
-            label.style.top = Margin;
+            label.style.top = 14f;
             label.style.fontSize = size;
             label.style.color = UiStyle.Dim;
-            label.style.backgroundColor = new Color(0.07f, 0.16f, 0.12f, 0.70f);
-            label.style.paddingTop = 4f; label.style.paddingBottom = 4f;
-            label.style.paddingLeft = 9f; label.style.paddingRight = 9f;
-            UiStyle.Round(label, 8f);
+            UiStyle.MakePill(label, 6f, 13f);
+            label.style.opacity = 0.92f;
         }
 
-        /// <summary>Why an action is refused: warm text on a soft red pill, so it reads as a reason, not as the action.</summary>
         public static void StyleReason(Label label)
         {
             label.pickingMode = PickingMode.Ignore;
@@ -169,46 +163,54 @@ namespace TramChanh.UI.Hud
             label.style.unityTextAlign = TextAnchor.MiddleCenter;
             label.style.whiteSpace = WhiteSpace.Normal;
             label.style.backgroundColor = ReasonFill;
-            label.style.marginTop = 4f;
-            label.style.paddingTop = 2f; label.style.paddingBottom = 2f;
-            label.style.paddingLeft = 10f; label.style.paddingRight = 10f;
+            label.style.marginTop = 5f;
+            label.style.paddingTop = 4f; label.style.paddingBottom = 4f;
+            label.style.paddingLeft = 12f; label.style.paddingRight = 12f;
             UiStyle.Round(label, 8f);
+            UiStyle.Border(label, new Color(1f, 0.45f, 0.35f, 0.35f), 1f);
         }
 
-        /// <summary>Sets a reason's text and hides the pill when it is empty (an empty pill would show as a stray bar).</summary>
         public static void SetReasonText(Label label, string text)
         {
             label.text = text ?? string.Empty;
             label.style.display = string.IsNullOrEmpty(label.text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        /// <summary>Colours a hold ProgressBar in the brand orange on a dark track.</summary>
         public static void StyleProgress(ProgressBar bar)
         {
             bar.pickingMode = PickingMode.Ignore;
-            bar.style.marginTop = 4f;
+            bar.style.marginTop = 6f;
             VisualElement fill = bar.Q<VisualElement>(className: "unity-progress-bar__progress");
-            if (fill != null) { fill.style.backgroundColor = UiStyle.Orange; }
+            if (fill != null)
+            {
+                fill.style.backgroundColor = UiStyle.Orange;
+                UiStyle.ApplySkin(fill, "UI_Progress_Fill", 8);
+            }
             VisualElement background = bar.Q<VisualElement>(className: "unity-progress-bar__background");
             if (background != null)
             {
                 background.style.backgroundColor = Track;
-                UiStyle.Border(background, UiStyle.CardEdge, 1f);
+                UiStyle.Border(background, UiStyle.HairlineRim, 1f);
+                UiStyle.ApplySkin(background, "UI_Progress_Track", 8);
             }
             Label title = bar.Q<Label>(className: "unity-progress-bar__title");
-            if (title != null) { title.style.color = Color.white; }
+            if (title != null)
+            {
+                title.AddToClassList("tc-text-shadow");
+                title.style.color = Color.white;
+                title.style.unityFontStyleAndWeight = FontStyle.Bold;
+            }
         }
 
-        /// <summary>The aim dot: a ring that grows and turns orange when something can be used.</summary>
         public static void StyleCrosshair(VisualElement dot, bool active)
         {
             dot.pickingMode = PickingMode.Ignore;
-            float size = active ? 12f : 8f;
+            float size = active ? 13f : 7f;
             dot.style.width = size; dot.style.height = size;
             dot.style.marginLeft = -size * 0.5f; dot.style.marginTop = -size * 0.5f;
-            dot.style.backgroundColor = active ? UiStyle.Orange : new Color(1f, 1f, 1f, 0.9f);
+            dot.style.backgroundColor = active ? new Color(1f, 0.62f, 0.16f, 0.95f) : new Color(1f, 1f, 1f, 0.82f);
             UiStyle.Round(dot, size * 0.5f);
-            UiStyle.Border(dot, active ? Color.white : new Color(0f, 0f, 0f, 0.55f), 1.5f);
+            UiStyle.Border(dot, active ? Color.white : new Color(0f, 0f, 0f, 0.50f), active ? 2f : 1f);
         }
     }
 }

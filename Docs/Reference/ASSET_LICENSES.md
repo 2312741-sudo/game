@@ -132,3 +132,8 @@ Terrain trees reuse the existing `PF_StreetTree` prefab (already in the project)
 | Asset | Author | Source | Licence | Paths |
 |---|---|---|---|---|
 | Particle textures: raindrop streak, splash, steam puff, soft glow, trail band | Project Original (procedurally generated) | `ArtSource/Scripts/generate_particle_textures.py` (numpy + PIL, deterministic, no third-party source material) | CC0 1.0 | `Assets/TramChanh/Art/Textures/Effects/T_FX_Raindrop.png`, `T_FX_Splash.png`, `T_FX_Steam.png`, `T_FX_Glow.png`, `T_FX_Trail.png` |
+
+## Procedural Game Audio Pack (generated 2026-12-06)
+| Asset | Author | Source | Licence | Paths |
+|---|---|---|---|---|
+| Procedural ambient & gameplay SFX pack (night street ambience loop, order chime, grill sizzle loop, cake flip, liquid pour, ice clinks, wrong action thud, day start pentatonic chime, day end register chord, UI glass click) | Project Original (procedurally synthesized) | `ArtSource/Scripts/generate_game_audio.py` (pure Python stdlib `math`/`wave`/`struct`/`random`, deterministic, no third-party source material) | CC0 1.0 | `Assets/TramChanh/Resources/Audio/amb_street_night.wav`, `sfx_order_received.wav`, `sfx_grill_sizzle.wav`, `sfx_cake_flip.wav`, `sfx_pour.wav`, `sfx_ice.wav`, `sfx_wrong_action.wav`, `sfx_day_start.wav`, `sfx_day_end.wav`, `sfx_ui_click.wav` |

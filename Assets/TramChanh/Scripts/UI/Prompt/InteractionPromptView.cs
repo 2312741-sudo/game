@@ -59,6 +59,15 @@ namespace TramChanh.UI.Prompt
         private Action _applySettings;
         private Action _quit;
         private string _statusText = string.Empty;
+        private Label _instructions;
+        private StoryIntroPanel _storyIntro;
+        private FirstNightGuideModel _guideModel;
+        private FirstNightGuideView _guideView;
+        private bool _guideEnabled;
+        private bool _keyHintsVisible = true;
+        private bool _pendingFirstRunIntro;
+        private bool _storyOpenedFromGameplay;
+        private bool _storyWasModalBefore;
         public PromptLocalizationTable Table => _table;
         public string Language => _language;
         public bool IsPromptVisible => _panel != null && _panel.style.display.value == DisplayStyle.Flex;
@@ -67,6 +76,9 @@ namespace TramChanh.UI.Prompt
         /// <summary>True after the player HUD overload of Initialize; legacy scenes keep the prompt-only view.</summary>
         public bool IsHudEnabled => _hudEnabled;
         public PlayerHudPresenter Hud => _hud;
+        public bool IsStoryGuideVisible => _storyIntro != null && _storyIntro.IsVisible;
+        public StoryIntroPanel StoryIntro => _storyIntro;
+        public FirstNightGuideView FirstNightGuide => _guideView;
 
         /// <summary>Gives the order list a way to read each order's patience (share left, negative when not tracked).</summary>
         /// <summary>Gives the order list the icon name of each order's customer kind (null when unknown).</summary>
@@ -127,10 +139,15 @@ namespace TramChanh.UI.Prompt
             root.Clear();
             _hasRenderedQuery = false;
             root.pickingMode = PickingMode.Ignore;
-            var instructions = new Label(_table.Resolve("preview.controls", _language));
-            HudTheme.StyleChip(instructions, 14f);
-            instructions.style.left = HudTheme.Margin;
-            root.Add(instructions);
+            _instructions = new Label(_table.Resolve("preview.controls", _language));
+            HudTheme.StyleChip(_instructions, 12f);
+            _instructions.style.top = StyleKeyword.Auto;
+            _instructions.style.bottom = 14f;
+            _instructions.style.left = HudTheme.Margin;
+            _instructions.style.maxWidth = 308f;
+            _instructions.style.whiteSpace = WhiteSpace.Normal;
+            _instructions.style.display = _keyHintsVisible ? DisplayStyle.Flex : DisplayStyle.None;
+            root.Add(_instructions);
             _status = new Label(_statusText);
             HudTheme.StyleReadout(_status);
             root.Add(_status);
@@ -144,32 +161,16 @@ namespace TramChanh.UI.Prompt
             _credits.pickingMode = PickingMode.Ignore;
             _credits.style.position = Position.Absolute;
             _credits.style.left = Length.Percent(50f);
-            _credits.style.top = 80f;
+            _credits.style.top = 74f;
             _credits.style.width = 780f;
             _credits.style.marginLeft = -390f;
-            _credits.style.paddingTop = 18f;
-            _credits.style.paddingBottom = 18f;
-            _credits.style.paddingLeft = 22f;
-            _credits.style.paddingRight = 22f;
             _credits.style.fontSize = 14f;
-            _credits.style.color = new Color(0.95f, 0.96f, 0.94f, 1f);
+            _credits.style.color = UiStyle.Cream;
             _credits.style.whiteSpace = WhiteSpace.Normal;
-            _credits.style.backgroundColor = new Color(0.08f, 0.18f, 0.13f, 0.96f);
-            _credits.style.borderTopWidth = 2f;
-            _credits.style.borderBottomWidth = 2f;
-            _credits.style.borderLeftWidth = 2f;
-            _credits.style.borderRightWidth = 2f;
-            _credits.style.borderTopColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            _credits.style.borderBottomColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            _credits.style.borderLeftColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            _credits.style.borderRightColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            _credits.style.borderTopLeftRadius = 14f;
-            _credits.style.borderTopRightRadius = 14f;
-            _credits.style.borderBottomLeftRadius = 14f;
-            _credits.style.borderBottomRightRadius = 14f;
+            UiStyle.MakeModalCard(_credits, 22f, 26f);
             _credits.style.display = DisplayStyle.None;
             root.Add(_credits);
-            var creditsHint = new Label("[F1] Credits");
+            var creditsHint = new Label("[H] Hướng dẫn  ·  [F1] Ghi công");
             HudTheme.StyleChip(creditsHint, 13f);
             creditsHint.style.right = HudTheme.Margin;
             root.Add(creditsHint);
@@ -182,12 +183,13 @@ namespace TramChanh.UI.Prompt
             root.Add(crosshair);
             _panel = new VisualElement();
             _panel.style.position = Position.Absolute;
-            _panel.style.bottom = 35f;
+            _panel.style.bottom = 32f;
             _panel.style.left = Length.Percent(50f);
-            _panel.style.width = 620f;
-            _panel.style.marginLeft = -310f;
-            UiStyle.MakeCard(_panel, 14f, 10f);
+            _panel.style.width = 600f;
+            _panel.style.marginLeft = -300f;
+            UiStyle.MakeCard(_panel, 14f, 12f);
             _text = new Label();
+            _text.AddToClassList("tc-text-shadow");
             _text.style.fontSize = HudTheme.PromptSize;
             _text.style.unityFontStyleAndWeight = FontStyle.Bold;
             _text.style.color = HudTheme.Text;
@@ -212,10 +214,15 @@ namespace TramChanh.UI.Prompt
             BuildHud(root);
             BuildPauseMenu(root);
             BuildTitle(root);
+            _storyIntro = new StoryIntroPanel(root);
         }
 
         private void BuildHud(VisualElement root)
         {
+            _guideView?.Dispose();
+            _guideView = null;
+            _guideModel?.Dispose();
+            _guideModel = null;
             _hud?.Dispose();
             _hud = null;
             _hint = null;
@@ -238,6 +245,12 @@ namespace TramChanh.UI.Prompt
             _hud = new PlayerHudPresenter(root, key => _table.Resolve(key, _language), _table.Contains, _events, hands, _orders, null);
             _hud.PatienceProvider = _patienceProvider;
             _hud.CustomerIconProvider = _customerIconProvider;
+            if (hands != null && _orders != null)
+            {
+                _guideModel = new FirstNightGuideModel(_orders, hands, _events);
+                _guideView = new FirstNightGuideView(root, _guideModel);
+                SyncGuideVisibility();
+            }
         }
 
         /// <summary>
@@ -263,6 +276,73 @@ namespace TramChanh.UI.Prompt
             _titleInfo = info ?? string.Empty;
             _titleVisible = true;
             if (_panel != null) { BuildTitle(GetComponent<UIDocument>().rootVisualElement); }
+        }
+
+        /// <summary>When true, pressing Play on the title screen opens the story & tutorial book once before gameplay starts.</summary>
+        public void SetFirstRunIntro(bool showOnPlay) => _pendingFirstRunIntro = showOnPlay;
+
+        /// <summary>Turns on the compact Night 1 live checklist card once the HUD is built.</summary>
+        public void EnableFirstNightGuide(bool enabled)
+        {
+            _guideEnabled = enabled;
+            SyncGuideVisibility();
+        }
+
+        /// <summary>Syncs the control legend chip and Night 1 guide card with the "Hiện gợi ý phím" setting.</summary>
+        public void SetKeyHintsVisible(bool visible)
+        {
+            _keyHintsVisible = visible;
+            if (_instructions != null) { _instructions.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None; }
+            SyncGuideVisibility();
+        }
+
+        private void SyncGuideVisibility()
+        {
+            if (_guideView != null)
+            {
+                _guideView.Enabled = _guideEnabled && _keyHintsVisible && !_titleVisible && !IsStoryGuideVisible;
+            }
+        }
+
+        /// <summary>Opens the story and starting tutorial overlay cleanly from title, pause menu or mid-game [H].</summary>
+        public void OpenStoryGuide(int startPage = 0, bool isFirstRun = false, Action onClosed = null)
+        {
+            if (_storyIntro == null)
+            {
+                onClosed?.Invoke();
+                return;
+            }
+            if (_storyIntro.IsVisible) { return; }
+
+            if (_pauseInput != null)
+            {
+                _storyWasModalBefore = _pauseInput.ModalOpen;
+                bool openedFromPause = _pauseInput.IsPausedByUser;
+                _storyOpenedFromGameplay = !_storyWasModalBefore && !_titleVisible && !openedFromPause;
+                _pauseInput.ModalOpen = true;
+                if (_pauseInput.IsCaptured) { _pauseInput.SetCaptured(false); }
+            }
+            else
+            {
+                _storyWasModalBefore = false;
+                _storyOpenedFromGameplay = false;
+            }
+
+            if (_pauseMenu != null && _pauseMenu.IsVisible) { _pauseMenu.SetVisible(false); }
+
+            _storyIntro.Show(startPage, isFirstRun, () =>
+            {
+                if (isFirstRun) { StoryBook.MarkIntroSeen(new PlayerPrefsSettingsStore()); }
+                if (_pauseInput != null)
+                {
+                    _pauseInput.ModalOpen = _storyWasModalBefore;
+                    if (_storyOpenedFromGameplay) { _pauseInput.SetCaptured(true); }
+                }
+                _storyOpenedFromGameplay = false;
+                SyncGuideVisibility();
+                onClosed?.Invoke();
+            });
+            SyncGuideVisibility();
         }
 
         /// <summary>Shows the end-of-day card. <paramref name="onContinue"/> runs when the player presses the button.</summary>
@@ -294,14 +374,27 @@ namespace TramChanh.UI.Prompt
                 {
                     _titleVisible = false;
                     _titleMenu.SetVisible(false);
+                    if (_pendingFirstRunIntro && _storyIntro != null)
+                    {
+                        _pendingFirstRunIntro = false;
+                        OpenStoryGuide(0, true, () =>
+                        {
+                            _titlePlay?.Invoke();
+                            SyncGuideVisibility();
+                        });
+                        return;
+                    }
                     _titlePlay?.Invoke();
+                    SyncGuideVisibility();
                 },
                 ToggleCredits,
                 () => _quit?.Invoke(),
                 () => _applySettings?.Invoke(),
-                "TRẠM CHANH", "Chơi", "Trà trái cây · Bánh lăn");
+                "TRẠM CHANH", "Chơi", "Trà trái cây · Bánh lăn",
+                onGuide: () => OpenStoryGuide(0, false));
             _titleMenu.SetInfo(_titleInfo);
             _titleMenu.SetVisible(true);
+            SyncGuideVisibility();
         }
 
         private void BuildPauseMenu(VisualElement root)
@@ -313,7 +406,8 @@ namespace TramChanh.UI.Prompt
                 () => _pauseInput.SetCaptured(true),
                 ToggleCredits,
                 () => _quit?.Invoke(),
-                () => _applySettings?.Invoke());
+                () => _applySettings?.Invoke(),
+                onGuide: () => OpenStoryGuide(0, false));
         }
 
         /// <summary>Shows or hides the attribution panel the CC-BY licences require.</summary>
@@ -356,8 +450,20 @@ namespace TramChanh.UI.Prompt
                 ApplyNotice();
             }
             _hud?.Tick();
+            _guideView?.Tick();
             Keyboard keyboard = Keyboard.current;
+            if (IsStoryGuideVisible)
+            {
+                if (keyboard != null)
+                {
+                    if (keyboard.leftArrowKey.wasPressedThisFrame) { _storyIntro.PrevPage(); }
+                    else if (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame) { _storyIntro.NextPage(); }
+                    else if (keyboard.escapeKey.wasPressedThisFrame || (!_storyIntro.IsFirstRun && keyboard.hKey.wasPressedThisFrame)) { _storyIntro.Close(); }
+                }
+                return;
+            }
             if (keyboard != null && keyboard.f1Key.wasPressedThisFrame) { ToggleCredits(); }
+            if (keyboard != null && keyboard.hKey.wasPressedThisFrame && CanOpenStoryHotkey()) { OpenStoryGuide(2, false); return; }
             if (keyboard != null && keyboard.bKey.wasPressedThisFrame) { EmergencyRestockRequested?.Invoke(); }
             if (_pauseMenu != null)
             {
@@ -366,6 +472,15 @@ namespace TramChanh.UI.Prompt
                 // Closing the pause menu closes the credits panel with it.
                 if (!paused && !_titleVisible && _credits != null) { _credits.style.display = DisplayStyle.None; }
             }
+        }
+
+        private bool CanOpenStoryHotkey()
+        {
+            if (_storyIntro == null || _titleVisible || _pauseInput == null) { return false; }
+            if (!_pauseInput.enabled || !_pauseInput.IsCaptured || _pauseInput.ModalOpen) { return false; }
+            if (_summary != null && _summary.IsVisible) { return false; }
+            if (_supplier != null && _supplier.IsVisible) { return false; }
+            return true;
         }
         private void Subscribe()
         {
@@ -442,6 +557,10 @@ namespace TramChanh.UI.Prompt
         {
             _subscription?.Dispose();
             _subscription = null;
+            _guideView?.Dispose();
+            _guideView = null;
+            _guideModel?.Dispose();
+            _guideModel = null;
             _hud?.Dispose();
             _hud = null;
         }

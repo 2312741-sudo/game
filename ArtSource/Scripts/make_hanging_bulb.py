@@ -29,7 +29,7 @@ def lathe(profile, group):
             # pháp tuyến gần đúng: hướng ra ngoài, nghiêng theo độ dốc profile
             j0, j1 = max(j - 1, 0), min(j + 1, n - 1)
             dr, dy = profile[j1][0] - profile[j0][0], profile[j1][1] - profile[j0][1]
-            nx, ny = dy, -dr
+            nx, ny = -dy, dr
             ln = math.hypot(nx, ny) or 1
             VN.append(((nx / ln) * math.cos(a), ny / ln, (nx / ln) * math.sin(a)))
     out = []
@@ -37,7 +37,7 @@ def lathe(profile, group):
         for s in range(SEG):
             a = base + j * (SEG + 1) + s
             b, c, d = a + 1, a + SEG + 1, a + SEG + 2
-            out += [(a, c, b), (b, c, d)]
+            out += [(a, b, c), (b, d, c)]
     F.append((group, out))
 lathe(socket, 'Socket')
 lathe(glass, 'Glass')

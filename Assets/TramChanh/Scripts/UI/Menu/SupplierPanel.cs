@@ -64,7 +64,7 @@ namespace TramChanh.UI.Menu
             _panel.style.right = 0f;
             _panel.style.top = 0f;
             _panel.style.bottom = 0f;
-            _panel.style.backgroundColor = new Color(0f, 0f, 0f, 0.7f);
+            _panel.style.backgroundColor = UiStyle.BackdropDark;
             _panel.style.alignItems = Align.Center;
             _panel.style.justifyContent = Justify.Center;
             _panel.style.display = DisplayStyle.None;
@@ -73,10 +73,10 @@ namespace TramChanh.UI.Menu
             _ghost.pickingMode = PickingMode.Ignore;
             _ghost.style.position = Position.Absolute;
             _ghost.style.display = DisplayStyle.None;
-            _ghost.style.fontSize = 16f;
+            _ghost.style.fontSize = 15f;
             _ghost.style.unityFontStyleAndWeight = FontStyle.Bold;
             _ghost.style.color = Color.white;
-            _ghost.style.backgroundColor = new Color(0.95f, 0.48f, 0.10f, 0.9f);
+            _ghost.style.backgroundColor = new Color(0.96f, 0.48f, 0.10f, 0.94f);
             _ghost.style.paddingLeft = 12f;
             _ghost.style.paddingRight = 12f;
             _ghost.style.paddingTop = 6f;
@@ -84,19 +84,16 @@ namespace TramChanh.UI.Menu
             SetBorder(_ghost, new Color(1f, 0.85f, 0.4f, 1f), 1.5f, 10f);
 
             var box = new VisualElement();
-            box.style.width = 560f;
-            box.style.paddingTop = 22f;
-            box.style.paddingBottom = 22f;
-            box.style.paddingLeft = 26f;
-            box.style.paddingRight = 26f;
-            box.style.backgroundColor = new Color(0.08f, 0.18f, 0.13f, 0.96f);
-            SetBorder(box, new Color(0.95f, 0.48f, 0.10f, 0.9f), 2.5f, 16f);
+            box.style.width = 600f;
+            box.style.maxHeight = Length.Percent(92f);
+            UiStyle.MakeModalCard(box, 24f, 28f);
             _panel.Add(box);
 
-            var title = new Label("Nhà cung cấp");
-            title.style.fontSize = 26f;
+            var title = new Label("NHÀ CUNG CẤP");
+            title.AddToClassList("tc-text-shadow");
+            title.style.fontSize = 24f;
             title.style.unityFontStyleAndWeight = FontStyle.Bold;
-            title.style.color = new Color(0.99f, 0.78f, 0.15f, 1f);
+            title.style.color = UiStyle.Gold;
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             box.Add(title);
 
@@ -135,9 +132,8 @@ namespace TramChanh.UI.Menu
                 row.Add(card);
                 var buy = new Button(() => { if (onBuy != null) { onBuy(captured); } }) { text = "Mua " + Supplier.PackSize };
                 buy.style.width = 96f;
-                buy.style.height = 32f;
-                buy.style.backgroundColor = new Color(0.95f, 0.48f, 0.10f, 1f);
-                buy.style.color = Color.white;
+                UiStyle.StyleButton(buy, true, 32f);
+                buy.style.fontSize = 13.5f;
                 row.Add(buy);
                 box.Add(row);
                 _rowLabels[ingredient] = label;
@@ -181,9 +177,8 @@ namespace TramChanh.UI.Menu
                     if (bought) { context.Changed?.Invoke(); }
                 }) { text = "Mua" };
                 buy.style.width = 96f;
-                buy.style.height = 30f;
-                buy.style.backgroundColor = new Color(0.95f, 0.48f, 0.10f, 1f);
-                buy.style.color = Color.white;
+                UiStyle.StyleButton(buy, true, 30f);
+                buy.style.fontSize = 13.5f;
                 row.Add(buy);
                 box.Add(row);
                 _upgradeLabels[info.Id] = label;
@@ -191,44 +186,39 @@ namespace TramChanh.UI.Menu
             }
 
             _basket = new VisualElement { name = "SupplierBasket" };
-            _basket.style.marginTop = 12f;
-            _basket.style.height = 46f;
+            _basket.style.marginTop = 10f;
+            _basket.style.height = 44f;
             _basket.style.justifyContent = Justify.Center;
             _basket.style.alignItems = Align.Center;
             _basketText = new Label(IdleBasketText);
-            _basketText.style.fontSize = 15f;
+            _basketText.style.fontSize = 14.5f;
             _basketText.pickingMode = PickingMode.Ignore;
             _basket.Add(_basketText);
             SetBasket(null, false);
             box.Add(_basket);
 
             _difficulty = new Button(() => { context.CycleDifficulty?.Invoke(); Refresh(string.Empty); context.Changed?.Invoke(); });
-            _difficulty.style.height = 32f;
-            _difficulty.style.marginTop = 12f;
-            _difficulty.style.backgroundColor = new Color(0.2f, 0.45f, 0.32f, 1f);
-            _difficulty.style.color = Color.white;
+            UiStyle.StyleButton(_difficulty, false, 34f);
+            _difficulty.style.marginTop = 10f;
             box.Add(_difficulty);
 
-            _nightIcon = UiIcons.Make(UiIcons.NameFor(NightEvent.Clear), 34f);
+            _nightIcon = UiIcons.Make(UiIcons.NameFor(NightEvent.Clear), 32f);
             _nightIcon.style.alignSelf = Align.Center;
-            _nightIcon.style.marginTop = 10f;
+            _nightIcon.style.marginTop = 8f;
             box.Add(_nightIcon);
 
             _message = new Label();
-            _message.style.fontSize = 15f;
-            _message.style.color = new Color(1f, 0.85f, 0.4f);
-            _message.style.marginTop = 10f;
+            _message.style.fontSize = 14.5f;
+            _message.style.color = UiStyle.Gold;
+            _message.style.marginTop = 8f;
             _message.style.unityTextAlign = TextAnchor.MiddleCenter;
             _message.style.whiteSpace = WhiteSpace.Normal;
             box.Add(_message);
 
             var done = new Button(() => onDone?.Invoke()) { text = "Mở hàng" };
-            done.style.fontSize = 19f;
-            done.style.unityFontStyleAndWeight = FontStyle.Bold;
-            done.style.height = 44f;
-            done.style.marginTop = 14f;
-            done.style.backgroundColor = new Color(0.95f, 0.48f, 0.10f, 1f);
-            done.style.color = Color.white;
+            UiStyle.StyleButton(done, true, 46f);
+            done.style.fontSize = 18f;
+            done.style.marginTop = 12f;
             box.Add(done);
 
             _panel.Add(_ghost);

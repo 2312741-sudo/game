@@ -26,71 +26,64 @@ namespace TramChanh.UI.Menu
 
         public PauseMenu(VisualElement root, GameSettings settings, Action onResume, Action onCredits, Action onQuit, Action onSettingsChanged,
             string titleText = "TẠM DỪNG", string primaryText = "Tiếp tục", string hintText = "Esc: tiếp tục",
-            Action<int> applyQuality = null, string[] qualityNames = null)
+            Action<int> applyQuality = null, string[] qualityNames = null,
+            Action onGuide = null, string guideText = "Cốt truyện & Hướng dẫn")
         {
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
             _changed = onSettingsChanged;
             _applyQuality = applyQuality ?? GraphicsQuality.Apply;
+            bool isTitle = string.Equals(titleText, "TRẠM CHANH", StringComparison.OrdinalIgnoreCase);
+
             _panel = new VisualElement { name = "PauseMenu" };
             _panel.style.position = Position.Absolute;
             _panel.style.left = 0f;
             _panel.style.right = 0f;
             _panel.style.top = 0f;
             _panel.style.bottom = 0f;
-            _panel.style.backgroundColor = new Color(0.03f, 0.06f, 0.05f, 0.75f);
-            _panel.style.alignItems = Align.Center;
+            _panel.style.backgroundColor = isTitle ? new Color(0.01f, 0.025f, 0.03f, 0.25f) : UiStyle.BackdropDark;
+            _panel.style.alignItems = isTitle ? Align.FlexStart : Align.Center;
             _panel.style.justifyContent = Justify.Center;
+            if (isTitle)
+            {
+                _panel.style.paddingLeft = 52f;
+                Texture2D vignette = UiStyle.LoadSkin("UI_Title_Vignette");
+                if (vignette != null) { _panel.style.backgroundImage = new StyleBackground(vignette); }
+            }
             _panel.style.display = DisplayStyle.None;
 
             var box = new VisualElement();
-            box.style.width = 440f;
-            box.style.paddingTop = 24f;
-            box.style.paddingBottom = 24f;
-            box.style.paddingLeft = 28f;
-            box.style.paddingRight = 28f;
-            box.style.backgroundColor = new Color(0.08f, 0.17f, 0.12f, 0.96f);
-            box.style.borderTopWidth = 2.5f;
-            box.style.borderBottomWidth = 2.5f;
-            box.style.borderLeftWidth = 2.5f;
-            box.style.borderRightWidth = 2.5f;
-            box.style.borderTopColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            box.style.borderBottomColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            box.style.borderLeftColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            box.style.borderRightColor = new Color(0.95f, 0.48f, 0.10f, 0.90f);
-            box.style.borderTopLeftRadius = 16f;
-            box.style.borderTopRightRadius = 16f;
-            box.style.borderBottomLeftRadius = 16f;
-            box.style.borderBottomRightRadius = 16f;
+            box.style.width = isTitle ? 430f : 450f;
+            box.style.maxHeight = Length.Percent(92f);
+            UiStyle.MakeModalCard(box, 26f, 30f);
             _panel.Add(box);
 
             // Title or Logo Branding
-            if (string.Equals(titleText, "TRẠM CHANH", StringComparison.OrdinalIgnoreCase))
+            if (isTitle)
             {
                 var logoHeader = new VisualElement();
                 logoHeader.style.alignItems = Align.Center;
-                logoHeader.style.marginBottom = 16f;
+                logoHeader.style.marginBottom = 14f;
 
                 var logoTitle = new Label("TRẠM CHANH");
+                logoTitle.AddToClassList("tc-text-shadow");
                 logoTitle.style.fontSize = 36f;
                 logoTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
-                logoTitle.style.color = new Color(0.99f, 0.78f, 0.15f, 1f); // Lime Gold
+                logoTitle.style.color = UiStyle.Gold;
                 logoTitle.style.unityTextAlign = TextAnchor.MiddleCenter;
                 logoHeader.Add(logoTitle);
 
                 var subtitleBadge = new Label("TIỆM TRÀ & BÁNH NƯỚNG PHỐ VIỆT");
-                subtitleBadge.style.fontSize = 11f;
+                subtitleBadge.style.fontSize = 10.5f;
                 subtitleBadge.style.unityFontStyleAndWeight = FontStyle.Bold;
-                subtitleBadge.style.color = Color.white;
-                subtitleBadge.style.backgroundColor = new Color(0.95f, 0.48f, 0.10f, 1f); // Brand Orange
-                subtitleBadge.style.paddingTop = 3f;
-                subtitleBadge.style.paddingBottom = 3f;
-                subtitleBadge.style.paddingLeft = 10f;
-                subtitleBadge.style.paddingRight = 10f;
-                subtitleBadge.style.borderTopLeftRadius = 6f;
-                subtitleBadge.style.borderTopRightRadius = 6f;
-                subtitleBadge.style.borderBottomLeftRadius = 6f;
-                subtitleBadge.style.borderBottomRightRadius = 6f;
-                subtitleBadge.style.marginTop = 4f;
+                subtitleBadge.style.color = UiStyle.Gold;
+                subtitleBadge.style.backgroundColor = new Color(0.96f, 0.48f, 0.10f, 0.22f);
+                subtitleBadge.style.paddingTop = 4f;
+                subtitleBadge.style.paddingBottom = 4f;
+                subtitleBadge.style.paddingLeft = 12f;
+                subtitleBadge.style.paddingRight = 12f;
+                UiStyle.Round(subtitleBadge, 6f);
+                UiStyle.Border(subtitleBadge, new Color(0.96f, 0.48f, 0.10f, 0.55f), 1f);
+                subtitleBadge.style.marginTop = 5f;
                 logoHeader.Add(subtitleBadge);
 
                 box.Add(logoHeader);
@@ -98,13 +91,16 @@ namespace TramChanh.UI.Menu
             else
             {
                 var title = new Label(titleText);
-                title.style.fontSize = 28f;
+                title.AddToClassList("tc-text-shadow");
+                title.style.fontSize = 26f;
                 title.style.unityFontStyleAndWeight = FontStyle.Bold;
-                title.style.color = new Color(0.95f, 0.48f, 0.10f, 1f); // Brand Orange
+                title.style.color = UiStyle.Gold;
                 title.style.unityTextAlign = TextAnchor.MiddleCenter;
-                title.style.marginBottom = 14f;
+                title.style.marginBottom = 10f;
                 box.Add(title);
             }
+
+            UiStyle.AddDivider(box, 6f);
 
             _info = new Label(string.Empty);
             _info.style.color = new Color(0.90f, 0.95f, 0.90f, 0.85f);
@@ -115,10 +111,17 @@ namespace TramChanh.UI.Menu
             box.Add(_info);
 
             box.Add(MakeButton(primaryText, onResume, true));
+            if (onGuide != null)
+            {
+                Button guideButton = MakeButton(guideText, onGuide, false);
+                guideButton.name = "GuideButton";
+                box.Add(guideButton);
+            }
 
             // Options scroll when the window is short, so the buttons below always stay reachable.
             var options = new ScrollView(ScrollViewMode.Vertical);
-            options.style.maxHeight = 330f;
+            options.style.flexShrink = 1f;
+            options.style.maxHeight = onGuide != null ? 240f : 330f;
             box.Add(options);
 
             _volume = MakeSlider(options, "Âm lượng", GameSettings.MinVolume, GameSettings.MaxVolume, settings.MasterVolume,
@@ -241,38 +244,11 @@ namespace TramChanh.UI.Menu
         private static Button MakeButton(string text, Action onClick, bool isPrimary = false)
         {
             var button = new Button(() => onClick?.Invoke()) { text = text };
-            button.style.fontSize = isPrimary ? 19f : 16f;
-            button.style.unityFontStyleAndWeight = isPrimary ? FontStyle.Bold : FontStyle.Normal;
-            button.style.height = isPrimary ? 44f : 36f;
-            button.style.marginTop = 8f;
-            button.style.borderTopLeftRadius = 8f;
-            button.style.borderTopRightRadius = 8f;
-            button.style.borderBottomLeftRadius = 8f;
-            button.style.borderBottomRightRadius = 8f;
-            button.style.borderTopWidth = 1.5f;
-            button.style.borderBottomWidth = 1.5f;
-            button.style.borderLeftWidth = 1.5f;
-            button.style.borderRightWidth = 1.5f;
-
-            if (isPrimary)
-            {
-                button.style.backgroundColor = new Color(0.95f, 0.48f, 0.10f, 1f); // Brand Orange
-                button.style.color = Color.white;
-                button.style.borderTopColor = new Color(1.0f, 0.68f, 0.28f, 1f);
-                button.style.borderBottomColor = new Color(0.80f, 0.38f, 0.05f, 1f);
-                button.style.borderLeftColor = new Color(1.0f, 0.68f, 0.28f, 1f);
-                button.style.borderRightColor = new Color(0.80f, 0.38f, 0.05f, 1f);
-            }
-            else
-            {
-                button.style.backgroundColor = new Color(0.12f, 0.24f, 0.18f, 0.95f); // Deep Tea Green
-                button.style.color = new Color(0.95f, 0.96f, 0.94f, 1f);
-                button.style.borderTopColor = new Color(0.24f, 0.44f, 0.34f, 0.8f);
-                button.style.borderBottomColor = new Color(0.18f, 0.34f, 0.26f, 0.8f);
-                button.style.borderLeftColor = new Color(0.24f, 0.44f, 0.34f, 0.8f);
-                button.style.borderRightColor = new Color(0.18f, 0.34f, 0.26f, 0.8f);
-            }
-
+            UiStyle.StyleButton(button, isPrimary, isPrimary ? 46f : 38f);
+            button.style.fontSize = isPrimary ? 18f : 15f;
+            button.style.marginTop = 7f;
+            button.style.marginLeft = 0f;
+            button.style.marginRight = 0f;
             return button;
         }
 

@@ -198,12 +198,14 @@ namespace TramChanh.UI.Hud
             {
                 var card = new VisualElement();
                 card.pickingMode = PickingMode.Ignore;
+                card.AddToClassList("tc-order-row");
                 card.style.marginTop = 6f;
-                card.style.paddingTop = 5f; card.style.paddingBottom = 5f; card.style.paddingLeft = 8f; card.style.paddingRight = 8f;
+                card.style.paddingTop = 7f; card.style.paddingBottom = 7f; card.style.paddingLeft = 10f; card.style.paddingRight = 10f;
                 card.style.backgroundColor = row.IsPrimary ? HudTheme.PrimaryCard : HudTheme.PlainCard;
-                TramChanh.UI.Menu.UiStyle.Round(card, 8f);
+                TramChanh.UI.Menu.UiStyle.Round(card, 9f);
+                TramChanh.UI.Menu.UiStyle.Border(card, row.IsPrimary ? new Color(0.98f, 0.60f, 0.18f, 0.32f) : TramChanh.UI.Menu.UiStyle.HairlineRim, 1f);
                 // The coloured left edge tells the stage at a glance; the primary order gets a thicker one.
-                card.style.borderLeftWidth = row.IsPrimary ? 5f : 3f;
+                card.style.borderLeftWidth = row.IsPrimary ? 4f : 3f;
                 card.style.borderLeftColor = HudTheme.ToneColor(HudTheme.ToneFor(row.Status));
                 _ordersRows.Add(card);
                 Label header = NewLabel(16f, row.IsPrimary ? HintColor : HudTheme.Text);

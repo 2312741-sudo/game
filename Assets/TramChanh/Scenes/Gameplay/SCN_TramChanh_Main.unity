@@ -2435,8 +2435,8 @@ MonoBehaviour:
   _debrisSpawnerPrefab: {fileID: 7709592754549830766, guid: 9b7fa05e68dea4738a5adce7c1fd6cad, type: 3}
   _hangingSignPrefab: {fileID: 7179175011351132873, guid: ba7684a052cbe44ed85b727086631ce3, type: 3}
   _hangingBulbPrefab: {fileID: 4554227986931821398, guid: 27d354ecf6ec44b80b23d3d89398919d, type: 3}
-  _puddleMesh: {fileID: -2432090755550338912, guid: c761ad72262f4f03b71871d0f5b853cd, type: 3}
-  _puddleMaterial: {fileID: 2100000, guid: 0fd93bbc0de348d7b5448b2a67391319, type: 2}
+  _puddleMesh: {fileID: 0}
+  _puddleMaterial: {fileID: 0}
   _teaRackStoolPrefab: {fileID: 5023653642298891178, guid: be0630dbaa2dd448abde9bed48e119b9, type: 3}
   _vehiclePointPrefab: {fileID: 8660045410336674729, guid: 6652ef7685e4f4047b9c17367c78fec4, type: 3}
   _cakeStationLocalPosition: {x: -0.51, y: 1, z: -0.08}

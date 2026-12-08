@@ -217,10 +217,23 @@ namespace TramChanh.App
             _orderSubscription = _events.Subscribe<OrderStatusChanged>(OnOrderStatus);
             if (_showTitleScreen && !SuppressTitleScreen)
             {
+                var store = new PlayerPrefsSettingsStore();
+                bool firstRun = _progress.Day == 1 && _progress.TotalServed == 0 && !StoryBook.HasSeenIntro(store);
+                _prompt.SetFirstRunIntro(firstRun);
+                _prompt.EnableFirstNightGuide(_progress.TotalServed == 0);
                 _input.ModalOpen = true;
                 _input.SetCaptured(false);
-                _prompt.ShowTitle(() => { _input.ModalOpen = false; _input.SetCaptured(true); },
+                _prompt.ShowTitle(() =>
+                    {
+                        _input.ModalOpen = false;
+                        _input.SetCaptured(true);
+                        if (_audio != null) { _audio.Play(AudioCue.DayStart); }
+                    },
                     "Ngày " + _progress.Day + "  |  Tổng cộng: " + _progress.TotalServed + " đơn");
+            }
+            else if (_audio != null)
+            {
+                _audio.Play(AudioCue.DayStart);
             }
             _entryUI.Initialize(_events);
             _lobby.Initialize(Orders, _events);
@@ -733,18 +746,38 @@ namespace TramChanh.App
                 }
             }
             SetUpPuddleTriggers();
-            // Hanging props sit beside the stall, outside its 1.8 x 0.8 m footprint and above head height.
+            var hangingDrivers = new List<HangingSwayDriver>();
+            // Mount hanging props symmetrically on horizontal iron arms extending outside the stall corner posts (zero overlap with main sign).
             if (_hangingSignPrefab != null)
             {
-                GameObject sign = Instantiate(_hangingSignPrefab, anchors.transform.TransformPoint(new Vector3(1.5f, 2.4f, 0f)), anchors.transform.rotation, _runtime.transform);
+                CreateStallBracket(anchors.transform, new Vector3(1.01f, 2.08f, 0.36f), new Vector3(0.34f, 0.025f, 0.025f), "HangingSignBracket");
+                GameObject sign = Instantiate(_hangingSignPrefab, anchors.transform.TransformPoint(new Vector3(1.16f, 2.08f, 0.36f)), anchors.transform.rotation, _runtime.transform);
+                sign.transform.localScale = new Vector3(0.55f, 0.55f, 0.55f);
                 HangingSwayDriver swayDriver = sign.GetComponentInChildren<HangingSwayDriver>(true);
-                if (swayDriver != null) { swayDriver.Initialize(_events); }
+                if (swayDriver != null)
+                {
+                    swayDriver.Initialize(_events);
+                    hangingDrivers.Add(swayDriver);
+                }
             }
             if (_hangingBulbPrefab != null)
             {
-                GameObject bulb = Instantiate(_hangingBulbPrefab, anchors.transform.TransformPoint(new Vector3(-1.5f, 2.4f, 0f)), anchors.transform.rotation, _runtime.transform);
+                CreateStallBracket(anchors.transform, new Vector3(-0.915f, 2.14f, 0.36f), new Vector3(0.16f, 0.024f, 0.024f), "HangingBulbBracket");
+                const float bulbScale = 0.75f;
+                GameObject bulb = Instantiate(_hangingBulbPrefab, anchors.transform.TransformPoint(new Vector3(-0.98f, 2.14f, 0.36f)), anchors.transform.rotation, _runtime.transform);
+                bulb.transform.localScale = new Vector3(bulbScale, bulbScale, bulbScale);
+                SpringJoint bulbSpring = bulb.GetComponentInChildren<SpringJoint>(true);
+                if (bulbSpring != null)
+                {
+                    bulbSpring.minDistance *= bulbScale;
+                    bulbSpring.maxDistance *= bulbScale;
+                }
                 HangingSwayDriver swayDriver = bulb.GetComponentInChildren<HangingSwayDriver>(true);
-                if (swayDriver != null) { swayDriver.Initialize(_events); }
+                if (swayDriver != null)
+                {
+                    swayDriver.Initialize(_events);
+                    hangingDrivers.Add(swayDriver);
+                }
             }
             if (_nightEffectsPrefab != null)
             {
@@ -761,6 +794,78 @@ namespace TramChanh.App
                 }
             }
             BindAnimalContext();
+            PresentationDemoHotkeys hotkeys = _runtime.AddComponent<PresentationDemoHotkeys>();
+            hotkeys.Initialize(
+                _fx,
+                _animalContext,
+                _debris,
+                hangingDrivers,
+                anchors.transform,
+                ShowDemoNotice,
+                ApplyDemoNightEvent,
+                TriggerDemoDaySummary,
+                _night);
+        }
+
+        private GameObject CreateStallBracket(Transform stallRoot, Vector3 localCenter, Vector3 localSize, string bracketName)
+        {
+            GameObject bracket = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            bracket.name = bracketName;
+            Collider col = bracket.GetComponent<Collider>();
+            if (col != null) { Destroy(col); }
+            bracket.transform.SetParent(_runtime.transform, false);
+            bracket.transform.SetPositionAndRotation(stallRoot.TransformPoint(localCenter), stallRoot.rotation);
+            bracket.transform.localScale = localSize;
+            MeshRenderer renderer = bracket.GetComponent<MeshRenderer>();
+            if (renderer != null)
+            {
+                Material frameMat = FindFrameMaterial(stallRoot);
+                if (frameMat != null)
+                {
+                    renderer.sharedMaterial = frameMat;
+                }
+                else
+                {
+                    renderer.material.color = new Color(0.14f, 0.14f, 0.15f);
+                }
+            }
+            return bracket;
+        }
+
+        private static Material FindFrameMaterial(Transform stallRoot)
+        {
+            foreach (MeshRenderer mr in stallRoot.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (mr.name == "SM_Stall_Frame" && mr.sharedMaterial != null)
+                {
+                    return mr.sharedMaterial;
+                }
+            }
+            return null;
+        }
+
+        private void ShowDemoNotice(string message)
+        {
+            if (_prompt != null && !string.IsNullOrEmpty(message))
+            {
+                _prompt.ShowNotice(message, true, 4f);
+            }
+        }
+
+        private string ApplyDemoNightEvent(NightEvent next)
+        {
+            _night = next;
+            if (_fx != null) { _fx.SetNightEvent(_night); }
+            _shownStatusKey = -1;
+            return "Demo Sự kiện đêm: " + NightPlan.Name(_night) + " — " + NightPlan.Announcement(_night);
+        }
+
+        private void TriggerDemoDaySummary()
+        {
+            if (!IsInitialized) { return; }
+            if (_input != null && _input.ModalOpen) { return; }
+            _wasOpen = false;
+            EndOfDay();
         }
 
         /// <summary>A trigger volume over every puddle mesh (OnTriggerEnter): walking or riding through it splashes.</summary>
@@ -795,12 +900,25 @@ namespace TramChanh.App
                 if (existing.name.IndexOf("Puddle", StringComparison.OrdinalIgnoreCase) >= 0) { return; }
             }
             Transform stall = RequireAnchor(StallRootAnchor);
-            Vector3[] spots = { new Vector3(1.4f, 0.015f, 2.0f), new Vector3(2.9f, 0.015f, 3.2f), new Vector3(0.3f, 0.015f, 3.5f), new Vector3(-1.1f, 0.015f, 2.7f) };
+            Vector3[] spots =
+            {
+                new Vector3(1.50f, 0.004f, 2.45f),
+                new Vector3(-0.55f, 0.004f, 2.65f),
+                new Vector3(3.10f, 0.004f, 2.55f)
+            };
+            float[] yaws = { 18f, -16f, 28f };
+            Vector3[] scales =
+            {
+                new Vector3(0.66f, 1f, 0.60f),
+                new Vector3(0.56f, 1f, 0.50f),
+                new Vector3(0.52f, 1f, 0.48f)
+            };
             for (int i = 0; i < spots.Length; i++)
             {
                 var puddle = new GameObject("Puddle_" + (i + 1));
                 puddle.transform.SetParent(_runtime.transform, false);
-                puddle.transform.SetPositionAndRotation(stall.TransformPoint(spots[i]), stall.rotation * Quaternion.Euler(0f, 47f * i, 0f));
+                puddle.transform.SetPositionAndRotation(stall.TransformPoint(spots[i]), stall.rotation * Quaternion.Euler(0f, yaws[i], 0f));
+                puddle.transform.localScale = scales[i];
                 puddle.AddComponent<MeshFilter>().sharedMesh = _puddleMesh;
                 MeshRenderer renderer = puddle.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = _puddleMaterial;
@@ -872,13 +990,23 @@ namespace TramChanh.App
         private void SetUpSound()
         {
             // Master volume stays on AudioListener.volume (ApplySettings), so the manager keeps its default master of 1.
-            // Only these three clips exist; every other cue stays silent until a clip is assigned in a library asset.
             var library = ScriptableObject.CreateInstance<AudioCueLibrary>();
             library.SetEntry(AudioCue.TicketBell, Resources.Load<AudioClip>("Audio/sfx_ready"));
             library.SetEntry(AudioCue.OrderServed, Resources.Load<AudioClip>("Audio/sfx_served"));
             library.SetEntry(AudioCue.OrderFailed, Resources.Load<AudioClip>("Audio/sfx_failed"));
+            library.SetEntry(AudioCue.StreetAmbientLoop, Resources.Load<AudioClip>("Audio/amb_street_night"));
+            library.SetEntry(AudioCue.OrderReceived, Resources.Load<AudioClip>("Audio/sfx_order_received"));
+            library.SetEntry(AudioCue.GrillSizzleLoop, Resources.Load<AudioClip>("Audio/sfx_grill_sizzle"));
+            library.SetEntry(AudioCue.CakeFlip, Resources.Load<AudioClip>("Audio/sfx_cake_flip"));
+            library.SetEntry(AudioCue.Pour, Resources.Load<AudioClip>("Audio/sfx_pour"));
+            library.SetEntry(AudioCue.Ice, Resources.Load<AudioClip>("Audio/sfx_ice"));
+            library.SetEntry(AudioCue.WrongAction, Resources.Load<AudioClip>("Audio/sfx_wrong_action"));
+            library.SetEntry(AudioCue.DayStart, Resources.Load<AudioClip>("Audio/sfx_day_start"));
+            library.SetEntry(AudioCue.DayEnd, Resources.Load<AudioClip>("Audio/sfx_day_end"));
+            library.SetEntry(AudioCue.UiClick, Resources.Load<AudioClip>("Audio/sfx_ui_click"));
             _audio = AudioManager.Create(_events, library, AudioMixerBridge.LoadDefaultMixer());
             ApplySettings(); // now that the manager exists, push the saved effect and ambient volumes into the mixer
+            _audio.Play(AudioCue.StreetAmbientLoop);
         }
 
         private void OnOrderStatus(OrderStatusChanged change)
@@ -1197,6 +1325,7 @@ namespace TramChanh.App
             ResetHelperPost();
             _unlockedDrinks = MenuBook.UnlockedDrinkIds(_drinkDefinition != null ? _drinkDefinition.Id : null, _reputation.Stars);
             ApplyUpgrades();
+            if (_audio != null) { _audio.Play(AudioCue.DayStart); }
         }
 
         private void ApplyUpgrades()
@@ -1251,6 +1380,7 @@ namespace TramChanh.App
 
         private void EndOfDay()
         {
+            if (_audio != null) { _audio.Play(AudioCue.DayEnd); }
             DaySummary summary = _progress.EndDay();
             _stock.Overnight();
             var notes = new System.Text.StringBuilder();
@@ -1343,6 +1473,7 @@ namespace TramChanh.App
             AudioListener.volume = _audio != null && _audio.UsesMixer ? 1f : _settings.MasterVolume;
             GraphicsQuality.Apply(_settings.QualityLevel);
             _player.LookScale = _settings.LookScale;
+            if (_prompt != null) { _prompt.SetKeyHintsVisible(_settings.ShowKeyHints); }
         }
 
         private static void QuitGame()
