@@ -62,9 +62,9 @@ namespace TramChanh.Editor
         private static readonly float[] LampKelvinPattern = { 2700f, 3000f, 2700f, 3500f };
         private const float LampRange = 13f;
         private const float LampInnerSpotAngle = 45f;
-        private const float StallKeyKelvin = 2900f, StallKeyIntensity = 4.0f, StallKeyRange = 6.5f;
+        private const float StallKeyKelvin = 2900f, StallKeyIntensity = 1.85f, StallKeyRange = 6.5f;
         private const float CenterKelvin = 3200f, CenterIntensity = 2.8f, CenterRange = 18f;
-        private const float EdisonKelvin = 2700f, EdisonIntensity = 4.0f, EdisonRange = 4.0f;
+        private const float EdisonKelvin = 2700f, EdisonIntensity = 1.8f, EdisonRange = 4.0f;
         /// <summary>true: Edison bulbs _1 and _2 stop being real-time lights (emissive only). Lowers the lights at x = 0 from 8 to 6.</summary>
         private const bool DisableInnerEdisonLights = true;
         /// <summary>Moonlight shadows are the only directional shadow pass. Off to save shadow draw calls. Set to Soft to keep them.</summary>

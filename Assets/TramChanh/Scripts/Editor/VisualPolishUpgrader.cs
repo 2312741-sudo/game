@@ -296,7 +296,19 @@ namespace TramChanh.Editor
                         changed |= SetFloatProp(mat, "_Smoothness", 0.20f);
                     }
                 }
-                else if (n == "MAT_Steel_Brushed" || n == "MAT_Stainless_ServingTray" || n == "MAT_Grill_StainlessAccents" || n == "MAT_Stall_CorrugatedMetal")
+                else if (n == "MAT_Steel_Brushed" || n == "MAT_Grill_StainlessAccents")
+                {
+                    changed |= SetNormalIfUnset(mat, metalN, 0.28f, new Vector2(3f, 3f));
+                    changed |= SetFloatProp(mat, "_Metallic", 0.68f);
+                    changed |= SetFloatProp(mat, "_Smoothness", 0.54f);
+                }
+                else if (n == "MAT_Stainless_ServingTray")
+                {
+                    changed |= SetNormalIfUnset(mat, metalN, 0.28f, new Vector2(3f, 3f));
+                    changed |= SetFloatProp(mat, "_Metallic", 0.72f);
+                    changed |= SetFloatProp(mat, "_Smoothness", 0.44f);
+                }
+                else if (n == "MAT_Stall_CorrugatedMetal")
                 {
                     changed |= SetNormalIfUnset(mat, metalN, 0.28f, new Vector2(3f, 3f));
                     changed |= SetFloatProp(mat, "_Metallic", 0.84f);
@@ -304,8 +316,8 @@ namespace TramChanh.Editor
                 }
                 else if (n == "MAT_Stall_WoodCounter")
                 {
-                    changed |= SetNormalIfUnset(mat, woodN, 0.32f, new Vector2(3f, 3f));
-                    changed |= SetFloatProp(mat, "_Smoothness", 0.50f);
+                    changed |= SetNormalIfUnset(mat, woodN, 0.45f, Vector2.one);
+                    changed |= SetFloatProp(mat, "_Smoothness", 0.38f);
                 }
                 else if (n == "MAT_Plastic_BeigeStool" || n == "MAT_Crate_YellowHDPE" || n == "MAT_PlasticCrate_Street" || n == "MAT_TeaRack_RedPlastic")
                 {

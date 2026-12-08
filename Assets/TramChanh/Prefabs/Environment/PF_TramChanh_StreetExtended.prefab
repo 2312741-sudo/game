@@ -1264,8 +1264,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
-  m_Color: {r: 1, g: 0.6816786, b: 0.4031851, a: 1}
-  m_Intensity: 4
+  m_Color: {r: 1, g: 0.76, b: 0.48, a: 1}
+  m_Intensity: 1.85
   m_Range: 6.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -42216,15 +42216,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1053315066683735504, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.b
-      value: 0.34276658
+      value: 0.44
       objectReference: {fileID: 0}
     - target: {fileID: 1053315066683735504, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.g
-      value: 0.6538038
+      value: 0.74
       objectReference: {fileID: 0}
     - target: {fileID: 1053315066683735504, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Intensity
-      value: 4
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 1053315066683735504, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Shadows.m_Type
@@ -42280,11 +42280,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4437716806093445891, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.b
-      value: 0.34276658
+      value: 0.44
       objectReference: {fileID: 0}
     - target: {fileID: 4437716806093445891, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.g
-      value: 0.6538038
+      value: 0.74
       objectReference: {fileID: 0}
     - target: {fileID: 4437716806093445891, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Enabled
@@ -42292,7 +42292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4437716806093445891, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Intensity
-      value: 4
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 4437716806093445891, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Shadows.m_Type
@@ -42308,15 +42308,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7564203386339886459, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.b
-      value: 0.34276658
+      value: 0.44
       objectReference: {fileID: 0}
     - target: {fileID: 7564203386339886459, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.g
-      value: 0.6538038
+      value: 0.74
       objectReference: {fileID: 0}
     - target: {fileID: 7564203386339886459, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Intensity
-      value: 4
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 7564203386339886459, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Shadows.m_Type
@@ -42332,11 +42332,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9128674090695493917, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.b
-      value: 0.34276658
+      value: 0.44
       objectReference: {fileID: 0}
     - target: {fileID: 9128674090695493917, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Color.g
-      value: 0.6538038
+      value: 0.74
       objectReference: {fileID: 0}
     - target: {fileID: 9128674090695493917, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Enabled
@@ -42344,7 +42344,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9128674090695493917, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Intensity
-      value: 4
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 9128674090695493917, guid: 153dd7212f5914aaab4983d4f31fc5af, type: 3}
       propertyPath: m_Shadows.m_Type

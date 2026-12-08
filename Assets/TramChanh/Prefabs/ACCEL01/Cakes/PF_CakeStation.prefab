@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 734958939672783644}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.32, y: 0, z: -0.07}
+  m_LocalPosition: {x: -0.285, y: 0.001, z: -0.145}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -172,7 +172,7 @@ Transform:
   m_GameObject: {fileID: 1866888755417578606}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.25, y: 0.02, z: -0.22}
+  m_LocalPosition: {x: 0.24, y: 0.001, z: -0.215}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -196,19 +196,6 @@ MonoBehaviour:
   _interactionPoint: {fileID: 400873997721884791}
   _id: 1106
   _sauce: 
---- !u!114 &3909763318180015428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866888755417578606}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
-  _behaviour: {fileID: 3781180701868416957}
 --- !u!65 &1369054389712985470
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -230,6 +217,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14, y: 0.1, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3909763318180015428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866888755417578606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
+  _behaviour: {fileID: 3781180701868416957}
 --- !u!1 &2877411794549035441
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,7 +258,7 @@ Transform:
   m_GameObject: {fileID: 2877411794549035441}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.32, y: 0.04, z: 0.14}
+  m_LocalPosition: {x: -0.28, y: 0.001, z: 0.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -282,19 +282,6 @@ MonoBehaviour:
   _interactionPoint: {fileID: 463126014010334613}
   _id: 1102
   _sauce: 
---- !u!114 &5743281004440953485
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2877411794549035441}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
-  _behaviour: {fileID: 4332399522854148226}
 --- !u!65 &1486132209347252973
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -314,8 +301,21 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.14, y: 0.1, z: 0.14}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.16, y: 0.1, z: 0.16}
+  m_Center: {x: 0, y: 0.04, z: 0}
+--- !u!114 &5743281004440953485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2877411794549035441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
+  _behaviour: {fileID: 4332399522854148226}
 --- !u!1 &5986556441388636442
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,7 +344,7 @@ Transform:
   m_GameObject: {fileID: 5986556441388636442}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.25, y: 0.015, z: -0.03}
+  m_LocalPosition: {x: 0.24, y: 0.001, z: -0.055}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -368,19 +368,6 @@ MonoBehaviour:
   _interactionPoint: {fileID: 7358755179210169912}
   _id: 1104
   _sauce: 
---- !u!114 &1906197054427317125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5986556441388636442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
-  _behaviour: {fileID: 3074294659870296562}
 --- !u!65 &7678692787684221852
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -402,6 +389,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14, y: 0.1, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1906197054427317125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986556441388636442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
+  _behaviour: {fileID: 3074294659870296562}
 --- !u!1 &6314063403240698025
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,7 +431,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.74, y: 1, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7358755179210169912}
@@ -463,7 +463,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.20, y: 0.006, z: 0.14}
+  m_Size: {x: 0.2, y: 0.006, z: 0.14}
   m_Center: {x: 0, y: 0.003, z: 0}
 --- !u!23 &1114259768405655278
 MeshRenderer:
@@ -601,15 +601,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1589820675547251369, guid: b6e942f1af5064422ad4f03fc9c74d48, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.16
+      value: 0.185
       objectReference: {fileID: 0}
     - target: {fileID: 1589820675547251369, guid: b6e942f1af5064422ad4f03fc9c74d48, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.02
+      value: 0.0085
       objectReference: {fileID: 0}
     - target: {fileID: 1589820675547251369, guid: b6e942f1af5064422ad4f03fc9c74d48, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.15
+      value: 0.255
       objectReference: {fileID: 0}
     - target: {fileID: 1589820675547251369, guid: b6e942f1af5064422ad4f03fc9c74d48, type: 3}
       propertyPath: m_LocalRotation.w
@@ -740,15 +740,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1005531663818940678, guid: 8e81afc81a8d3467d944066fd7e4fd18, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.24
+      value: 0.248
       objectReference: {fileID: 0}
     - target: {fileID: 1005531663818940678, guid: 8e81afc81a8d3467d944066fd7e4fd18, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.04
+      value: 0.061
       objectReference: {fileID: 0}
     - target: {fileID: 1005531663818940678, guid: 8e81afc81a8d3467d944066fd7e4fd18, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.12
+      value: 0.255
       objectReference: {fileID: 0}
     - target: {fileID: 1005531663818940678, guid: 8e81afc81a8d3467d944066fd7e4fd18, type: 3}
       propertyPath: m_LocalRotation.w
@@ -822,19 +822,6 @@ MonoBehaviour:
   _interactionPoint: {fileID: 5613098144042263896}
   _id: 1105
   _sauce: DEV_TBD
---- !u!114 &2912082240162076368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4414159672183221779}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
-  _behaviour: {fileID: 4155964122906198401}
 --- !u!65 &7971522721678973311
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -856,6 +843,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14, y: 0.1, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2912082240162076368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4414159672183221779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
+  _behaviour: {fileID: 4155964122906198401}
 --- !u!4 &5613098144042263896 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1005531663818940678, guid: 8e81afc81a8d3467d944066fd7e4fd18, type: 3}
@@ -875,15 +875,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5294551108930561272, guid: edee2da382cc749ed95df46e5b1de47b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.35
+      value: 0.315
       objectReference: {fileID: 0}
     - target: {fileID: 5294551108930561272, guid: edee2da382cc749ed95df46e5b1de47b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.02
+      value: 0.0085
       objectReference: {fileID: 0}
     - target: {fileID: 5294551108930561272, guid: edee2da382cc749ed95df46e5b1de47b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.15
+      value: 0.255
       objectReference: {fileID: 0}
     - target: {fileID: 5294551108930561272, guid: edee2da382cc749ed95df46e5b1de47b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -971,6 +971,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5547547420543307183, guid: 73dacd1ad19ad494f87460269a33b08e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 5547547420543307183, guid: 73dacd1ad19ad494f87460269a33b08e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.9
+      objectReference: {fileID: 0}
     - target: {fileID: 7544156611102063903, guid: 73dacd1ad19ad494f87460269a33b08e, type: 3}
       propertyPath: m_Name
       value: PF_CakeWrappingPaper
@@ -999,11 +1007,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9142460085457755482, guid: 0df55bd2587ad4e578d6412725a8a599, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.04
+      value: -0.015
       objectReference: {fileID: 0}
     - target: {fileID: 9142460085457755482, guid: 0df55bd2587ad4e578d6412725a8a599, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.001
       objectReference: {fileID: 0}
     - target: {fileID: 9142460085457755482, guid: 0df55bd2587ad4e578d6412725a8a599, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1083,19 +1091,6 @@ MonoBehaviour:
   _interactionPoint: {fileID: 2097436792818849179}
   _id: 1103
   _sauce: 
---- !u!114 &2023672134413536544
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7533765211323734055}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
-  _behaviour: {fileID: 608419806971283731}
 --- !u!65 &2034890181488056778
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1117,6 +1112,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14, y: 0.1, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2023672134413536544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7533765211323734055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e47e6bb6bb3847e1bcb28ff35c954e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TramChanh.Interaction::TramChanh.Interaction.InteractableRef
+  _behaviour: {fileID: 608419806971283731}
 --- !u!4 &7873553673766519669 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1062682375772408756, guid: 0df55bd2587ad4e578d6412725a8a599, type: 3}
