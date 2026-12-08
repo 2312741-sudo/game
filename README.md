@@ -18,7 +18,8 @@ Dự án Unity 6 (URP). Thư mục gốc của repo cũng là thư mục gốc c
 | Chuột | Nhìn quanh |
 | `E` hoặc chuột trái | Dùng thứ đang ngắm vào (quầy, bàn, dụng cụ) |
 | `F` hoặc chuột phải | Dùng món đang cầm trên tay |
-| `R` | Bước tiếp theo khi làm bánh. Cũng là mua gấp một gói nguyên liệu ở cửa hàng góc phố khi quầy đang mở (mỗi lần cách nhau 30 giây trong game) |
+| `R` | Bước tiếp theo khi làm bánh |
+| `B` | Mua gấp một gói nguyên liệu ở cửa hàng góc phố khi quầy đang mở, giá gấp đôi (mỗi lần cách nhau 30 giây trong game) |
 | `V` | Đổi góc nhìn thứ nhất / thứ ba |
 | `Esc` | Tạm dừng (có chỉnh âm lượng và tốc độ chuột) |
 | `F1` | Bảng ghi công |
