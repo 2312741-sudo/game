@@ -475,7 +475,8 @@ YS = np.array([0, .0015, .004, .01, .02, .032, .045, .06, .075, .09, .105, .12, 
 D_CLOSED = np.array([.019, .0235, .0262, .0288, .0303, .0309, .0312, .0312, .0308, .030, .0285, .026, .0225, .0175, .011, .0045, .0028, .0020, .0015, .0013, .0012])
 A_BAG = np.array([.0615, .0655, .068, .0695, .0699, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07, .07])
 N_CLOSED = np.array([2.2, 2.3, 2.5, 2.7, 2.9, 3.0, 3.0, 3.0, 3.1, 3.2, 3.4, 3.7, 4.2, 4.8, 5.5, 6.5, 7, 7, 7, 7, 7])
-D_OPEN = np.array([.019, .0235, .0262, .0288, .0303, .0309, .0312, .0312, .0311, .0309, .0306, .0303, .0300, .0298, .0296, .0295, .0295, .0295, .0295, .0295, .0295])
+# open mouth narrows to a parted slit under the header lips, like a real unzipped pouch
+D_OPEN = np.array([.019, .0235, .0262, .0288, .0303, .0309, .0312, .0312, .0311, .0309, .0306, .0300, .0285, .0255, .0205, .0150, .0120, .0100, .0085, .0075, .0068])
 N_OPEN = np.array([2.2, 2.3, 2.5, 2.7, 2.9, 3.0, 3.0, 3.0, 3.0, 2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.4, 2.4, 2.4, 2.4, 2.4, 2.4])
 ZIP_Y = 0.1672
 
@@ -574,7 +575,7 @@ def build_bag(is_open):
         # the seam between front half and back half of the rim is covered by the duplicated seam vertices
         m.orient_since(mk)
         hdr = header_holes()
-        phi = math.radians(12.0)
+        phi = math.radians(3.5)  # header lips only just parted: wide open plates read as a broken bag in hand
         y0 = 0.1715
         for sgn in (-1, 1):
             hinge_z = sgn * (D_OPEN[-1] + 0.0003)
