@@ -763,7 +763,7 @@ def build_pptx(stat, d):
     text(s, "TRẠM CHANH", 0.8, 1.7, 6.2, 1.2, 60, C["gold"], bold=True)
     text(s, "Game mô phỏng quầy trà chanh và bánh lăn nướng vỉa hè trên phố đêm", 0.8, 3.0, 6.0, 1.2, 22)
     ms = members(d)
-    names = ", ".join(m["ho_ten"] + (" (nhóm trưởng)" if "nhóm trưởng" in m["vai_tro"] else "") for m in ms)
+    names = ", ".join(m["ho_ten"] + (" (nhóm trưởng)" if "nhóm trưởng" in m["vai_tro"].lower() else "") for m in ms)
     text(s, ["Học phần Phát triển Ứng dụng Game Nâng cao · Unity 6 · Universal Render Pipeline", "Giảng viên hướng dẫn: " + d["giang_vien"], "Sinh viên: " + names], 0.8, 5.2, 11.8, 1.5, 15, C["dim"])
     # 2 idea
     s = slide("Ý tưởng", "Nêu bối cảnh: phố đêm Việt Nam dài 500 m, mở cửa 18:00 đến 24:00. Nhấn mạnh thực đơn và bảng hiệu là của chủ quán thật.")

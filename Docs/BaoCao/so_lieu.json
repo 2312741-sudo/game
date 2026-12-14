@@ -14,14 +14,14 @@
       "mssv": "2312741",
       "lop": "CTK47C",
       "email": "2312741@dlu.edu.vn",
-      "vai_tro": "nhóm trưởng, làm chính",
+      "vai_tro": "Nhóm trưởng · Lập trình chính & Kiến trúc hệ thống",
       "cong_viec": [
-        "Lên ý tưởng, thiết kế cách chơi và tiến trình nhiều đêm (tiền, kho, sao, nâng cấp, sự kiện đêm)",
-        "Thiết kế kiến trúc mã theo module (asmdef), bus sự kiện, khởi tạo cảnh TramChanhMainBootstrap",
-        "Viết mã gameplay: đơn hàng, pha trà, làm bánh, giá bán, kho nguyên liệu, uy tín, khách hàng, nhà cung cấp",
-        "Dựng giao diện UI Toolkit: HUD, khung nhập đơn, tổng kết ngày, nhà cung cấp, menu tạm dừng",
-        "Quản lý kho mã Git, rà soát và gộp phần việc của nhóm",
-        "Tổng hợp báo cáo và bài thuyết trình"
+        "Thiết kế ý tưởng, vòng lặp gameplay và tiến trình nhiều đêm (tiền, kho, sao uy tín, nâng cấp, sự kiện đêm)",
+        "Thiết kế kiến trúc mã nguồn theo module (asmdef), EventBus, lưu dữ liệu và TramChanhMainBootstrap",
+        "Lập trình toàn bộ logic nghiệp vụ: đơn hàng, pha trà chanh, làm bánh lăn nướng, giá bán, kho nguyên liệu, khách hàng và nhà cung cấp",
+        "Xây dựng toàn bộ giao diện UI Toolkit (Menu chính, About, Cốt truyện & Hướng dẫn, HUD, nhập đơn, tổng kết ngày, cửa hàng kéo-thả, tạm dừng)",
+        "Tích hợp hệ thống âm thanh (AudioMixer + SFX), vật lý (Hinge/Spring Joint) và AI khách / động vật",
+        "Quản lý kho mã Git, rà soát chất lượng, đóng gói bản build và tổng hợp báo cáo — thuyết trình"
       ]
     },
     {
@@ -29,13 +29,12 @@
       "mssv": "2312800",
       "lop": "CTK47C",
       "email": "2312800@dlu.edu.vn",
-      "vai_tro": "",
+      "vai_tro": "Thiết kế 3D Quầy, Dụng cụ & Đồ hoạ PBR",
       "cong_viec": [
-        "Phác thảo ý tưởng và bố cục quầy theo ảnh quán thật của chủ quán",
-        "Dựng mô hình quầy và dụng cụ: bếp nướng bánh, khay thạch, thùng đá, giấy gói, quầy giao",
-        "Làm bảng hiệu và bảng thực đơn theo mẫu của chủ quán",
-        "Làm vật liệu, texture PBR cho quầy và dụng cụ",
-        "Sắp xếp trạm pha trà, trạm bánh và các điểm tương tác trên quầy, kiểm tra vật thể chồng lấn"
+        "Phác thảo ý tưởng và bố cục quầy theo ảnh quán thực tế",
+        "Dựng mô hình quầy, bảng hiệu, thực đơn và các dụng cụ (bếp nướng Elmich, khay thạch, thùng đá, giấy gói, quầy giao)",
+        "Hoàn thiện đồ hoạ Semi-Realistic URP: vật liệu, texture PBR, bề mặt quầy gỗ và ánh sáng khu vực quầy",
+        "Sắp xếp gọn gàng trạm pha trà, trạm bánh, các điểm tương tác và kiểm tra chống chồng lấn trên quầy"
       ]
     },
     {
@@ -43,13 +42,11 @@
       "mssv": "2312774",
       "lop": "CTK47C",
       "email": "2312774@dlu.edu.vn",
-      "vai_tro": "",
+      "vai_tro": "Cảnh phố đêm & Kiểm thử QA",
       "cong_viec": [
-        "Viết và chạy kiểm thử EditMode, PlayMode trong Unity Test Runner",
-        "Chơi thử từng đêm, ghi lại lỗi và kiểm tra lại sau khi sửa",
-        "Dựng cảnh ngoài quầy: con phố 500 m, nhà phố, cây, cột đèn, bàn ghế khách",
-        "Làm địa hình hai đầu phố, hiệu ứng mưa và hơi nước",
-        "Đặt người đi đường, xe máy và động vật trên phố"
+        "Dựng cảnh ngoài quầy: phố đêm 500 m, nhà phố, cây xanh, cột đèn và khu bàn ghế khách",
+        "Hỗ trợ địa hình hai đầu phố, hiệu ứng mưa và bố trí người đi đường, xe máy",
+        "Chơi thử các đêm, ghi nhận lỗi và chạy kiểm thử EditMode / PlayMode"
       ]
     }
   ]
