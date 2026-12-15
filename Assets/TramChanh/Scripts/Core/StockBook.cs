@@ -187,5 +187,22 @@ namespace TramChanh.Core
             stock.Add(ingredient, PackSize);
             return true;
         }
+
+        /// <summary>
+        /// Keeps a broke stall from getting stuck: each empty ingredient the wallet cannot buy one pack of gets one free pack.
+        /// Returns the ingredients given, in stock order.
+        /// </summary>
+        public List<Ingredient> RescueEmptyStock(StockBook stock, GameProgress wallet)
+        {
+            if (stock == null) { throw new ArgumentNullException(nameof(stock)); }
+            if (wallet == null) { throw new ArgumentNullException(nameof(wallet)); }
+            var given = new List<Ingredient>();
+            foreach (Ingredient ingredient in StockBook.Ingredients)
+            {
+                if (stock.Level(ingredient) > 0 || wallet.Money >= PackPrice(ingredient)) { continue; }
+                if (stock.Add(ingredient, PackSize) > 0) { given.Add(ingredient); }
+            }
+            return given;
+        }
     }
 }

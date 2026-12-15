@@ -234,6 +234,8 @@ namespace TramChanh.App
                 _input.SetCaptured(false);
                 _prompt.ShowTitle(() =>
                     {
+                        // A saved game is saved at closing time, after the ice melted: restock before the night opens.
+                        if (_progress.Day > 1) { ShowShop(); return; }
                         _input.ModalOpen = false;
                         _input.SetCaptured(true);
                         if (_audio != null) { _audio.Play(AudioCue.DayStart); }
@@ -1455,6 +1457,14 @@ namespace TramChanh.App
             };
             context.ForecastNight = tomorrow;
             string menuNote = MenuNote(_reputation.Stars);
+            List<Ingredient> rescued = _supplier.RescueEmptyStock(_stock, _progress);
+            if (rescued.Count > 0)
+            {
+                var names = new List<string>();
+                foreach (Ingredient ingredient in rescued) { names.Add(IngredientUse.DisplayName(ingredient)); }
+                menuNote += "\nQuán hết vốn: nhà cung cấp tặng " + Supplier.PackSize + " " + string.Join(", ", names) + " để mở cửa.";
+                SaveAll();
+            }
             context.Forecast = "Ngày " + _progress.Day + ": " + NightPlan.Name(tomorrow) + " - " + NightPlan.Announcement(tomorrow) + "\n" + goal.Describe() + menuNote;
             _prompt.ShowSupplier(context, () =>
             {

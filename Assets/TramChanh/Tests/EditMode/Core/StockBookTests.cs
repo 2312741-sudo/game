@@ -129,5 +129,28 @@ namespace TramChanh.Tests.EditMode.Core
             Assert.That(supplier.TryBuyPack(full, wallet, Ingredient.Ice), Is.False, "Not enough room for a whole pack.");
             Assert.That(wallet.Money, Is.EqualTo(5000), "No money is taken when the pack does not fit.");
         }
+
+        [Test]
+        public void Supplier_RescueEmptyStock_GivesAPackOnlyWhenTheWalletCannotBuyIt()
+        {
+            var supplier = new Supplier();
+            var stock = new StockBook();
+            stock.FillStart();
+            stock.Overnight();
+            var broke = new GameProgress();
+            List<Ingredient> given = supplier.RescueEmptyStock(stock, broke);
+            Assert.That(given, Is.EqualTo(new[] { Ingredient.Ice }), "Only the empty ingredient is given.");
+            Assert.That(stock.Level(Ingredient.Ice), Is.EqualTo(Supplier.PackSize));
+            Assert.That(stock.Level(Ingredient.Jelly), Is.EqualTo(30), "Stocked ingredients are left alone.");
+            Assert.That(broke.Money, Is.EqualTo(0), "The rescue pack is free.");
+
+            var paying = new StockBook();
+            paying.FillStart();
+            paying.Overnight();
+            var wallet = new GameProgress();
+            wallet.AddBonus(supplier.PackPrice(Ingredient.Ice));
+            Assert.That(supplier.RescueEmptyStock(paying, wallet), Is.Empty, "A stall that can pay buys its own ice.");
+            Assert.That(paying.Level(Ingredient.Ice), Is.EqualTo(0));
+        }
     }
 }
