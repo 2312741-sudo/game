@@ -465,17 +465,13 @@ def build_docx(stat, d):
         rich([(t, True)], indent=False)
     rich([("3. Phần mềm và công cụ sử dụng", True)], indent=False)
     bullets([
-        "Unity 6 (6000.6.0f1) với Universal Render Pipeline, ngôn ngữ C#.",
-        "Các gói Unity: Input System, UI Toolkit, Unity Test Framework (NUnit), AI Navigation.",
-        "Blender: dựng và xuất mô hình 3D.",
-        "Git, Git LFS và GitHub: quản lý phiên bản và tệp lớn.",
-        "Python 3: các script kiểm tra kho mã và dựng báo cáo.",
+        "Unity 6 (6000.6.0f1), Universal Render Pipeline, C#; các gói Input System, UI Toolkit, Unity Test Framework (NUnit), AI Navigation.",
+        "Blender dựng mô hình 3D; Git, Git LFS và GitHub quản lý phiên bản; Python 3 cho script kiểm tra kho mã và dựng báo cáo.",
     ])
     rich([("4. Dự kiến kết quả đạt được", True)], indent=False)
     bullets([
         "Một bản game chơi được trong cảnh chính, có vòng chơi một đêm đầy đủ: nhận đơn, làm món, giao món, tổng kết và nhập hàng.",
-        "Bộ kiểm thử tự động EditMode và PlayMode chạy được trong Unity Test Runner.",
-        "Báo cáo và bài thuyết trình mô tả thiết kế, cách xây dựng và kết quả kiểm thử.",
+        "Bộ kiểm thử tự động EditMode, PlayMode; báo cáo và bài thuyết trình đi kèm.",
     ])
     rich([("5. Tài liệu tham khảo", True)], indent=False)
     for i, ref in enumerate(REFERENCES[:4]):
@@ -672,12 +668,6 @@ def build_docx(stat, d):
     rich([("Phân công công việc", True)], indent=True)
     table(["Họ tên", "Công việc"], [(m["ho_ten"] + ("\n(" + m["vai_tro"] + ")" if m["vai_tro"] else "") + "\n" + m["mssv"],
                                      "\n".join("- " + c for c in m["cong_viec"])) for m in mem], [4.5, 10.5], "Bảng phân công công việc")
-    rich([("Tài liệu trong kho mã", True)], indent=True)
-    bullets(["README.md: cách chơi, mở project, kiểm tra chất lượng",
-             "Docs/Design/GAMEPLAY_DESIGN.md, ROADMAP.md: thiết kế gameplay và lộ trình",
-             "Docs/QA/PLAYTEST_CHECKLIST.md: danh sách kiểm tra khi chơi thử",
-             "Docs/HUONG_DAN_BAO_CAO_NHOM.md: kịch bản bảo vệ, câu hỏi vấn đáp",
-             "Docs/Design/COURSE_*.md: tài liệu từng bài trong học phần"])
     path = OUT / "BaoCao_TramChanh.docx"
     doc.save(path); return path
 
