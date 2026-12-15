@@ -63,7 +63,7 @@ namespace TramChanh.Cakes
         {
             bool rolled = _preparation.State >= CakeState.Rolled && _preparation.State != CakeState.Ruined;
             if (_flatVisual != null) { _flatVisual.SetActive(!rolled); }
-            if (_rolledVisual != null) { _rolledVisual.SetActive(rolled); }
+            if (_rolledVisual != null) { _rolledVisual.SetActive(rolled); PoseRolled(_preparation.State == CakeState.Rolled); }
             if (_paperVisual != null) { _paperVisual.SetActive(_preparation.State >= CakeState.Wrapped && _preparation.State != CakeState.Ruined); }
             if (_flatVisual != null)
             {
@@ -71,6 +71,21 @@ namespace TramChanh.Cakes
                 var block = new MaterialPropertyBlock(); block.SetColor("_BaseColor", Color.Lerp(new Color(1f, .85f, .45f), new Color(.12f, .06f, .02f), cooked));
                 foreach (var renderer in _flatVisual.GetComponentsInChildren<Renderer>()) { renderer.SetPropertyBlock(block); }
             }
+        }
+        private bool _rolledRestKnown;
+        private Vector3 _rolledRestPosition;
+        private Quaternion _rolledRestRotation;
+        /// <summary>While the roll waits on the grill plate it lies on its side; wrapped and handed over it stands up.</summary>
+        private void PoseRolled(bool lying)
+        {
+            Transform roll = _rolledVisual.transform;
+            if (!_rolledRestKnown) { _rolledRestPosition = roll.localPosition; _rolledRestRotation = roll.localRotation; _rolledRestKnown = true; }
+            if (lying)
+            {
+                roll.localRotation = Quaternion.Euler(0f, 0f, 90f) * _rolledRestRotation;
+                roll.localPosition = new Vector3(_rolledRestPosition.x, roll.localScale.x * 0.5f, _rolledRestPosition.z);
+            }
+            else { roll.localRotation = _rolledRestRotation; roll.localPosition = _rolledRestPosition; }
         }
         private void OnDestroy() { _readySubscription?.Dispose(); _deliverySubscription?.Dispose(); }
     }

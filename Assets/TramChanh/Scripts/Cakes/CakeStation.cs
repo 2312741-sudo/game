@@ -75,6 +75,7 @@ namespace TramChanh.Cakes
         private void Update() => Advance();
         public InteractionQuery Query(InteractionContext context, CakeStationAction action, string sauce = null)
         {
+            if (action == CakeStationAction.Grill && CakeOnGrillStep(out CakeStationAction step, out string stepSauce)) { return Query(context, step, stepSauce); }
             string prompt = action switch { CakeStationAction.Fill => "cake.fill", CakeStationAction.Grill => "grill.open",
                 CakeStationAction.RollArea => Current?.State == CakeState.Sauced ? "cake.roll_vertical" : "cake.cut",
                 CakeStationAction.Sauce => "cake.sauce", _ => "cake.wrap" };
@@ -161,7 +162,9 @@ namespace TramChanh.Cakes
         }
         public void Execute(InteractionContext context, CakeStationAction action, string sauce, InteractableId id)
         {
-            Advance(); InteractionQuery query = Query(context, action, sauce);
+            Advance();
+            if (action == CakeStationAction.Grill && CakeOnGrillStep(out CakeStationAction step, out string stepSauce)) { action = step; sauce = stepSauce; }
+            InteractionQuery query = Query(context, action, sauce);
             if (!query.Availability.IsAvailable) { context.Events.Publish(new ActionBlocked(id, query.BlockedReasonKey)); return; }
             Result result = Result.Success();
             CakeState? before = Current?.State;
@@ -214,8 +217,25 @@ namespace TramChanh.Cakes
         }
         public void SetToolMotion(CakeStationAction action, bool active)
         {
+            if (action == CakeStationAction.Grill && CakeOnGrillStep(out CakeStationAction step, out _)) { action = step; }
             if (action == CakeStationAction.RollArea && _scissors != null) { _scissors.localRotation = _scissorsRest * Quaternion.Euler(0f, active ? 25f : 0f, 0f); }
             if (action == CakeStationAction.Sauce && _sauceBag != null) { _sauceBag.localRotation = _sauceRest * Quaternion.Euler(active ? -25f : 0f, 0f, 0f); }
+        }
+        /// <summary>
+        /// The flipped cake stays on the open grill plate for the rest of its work (cut, sauce, roll, wrap), the way a
+        /// bánh lăn stall does it, so the grill itself offers the cake's next step.
+        /// </summary>
+        private bool CakeOnGrillStep(out CakeStationAction step, out string sauce)
+        {
+            step = CakeStationAction.Grill; sauce = null;
+            switch (Current?.State)
+            {
+                case CakeState.Flipped:
+                case CakeState.Sauced: step = CakeStationAction.RollArea; return true;
+                case CakeState.Cut: step = CakeStationAction.Sauce; sauce = Current.Recipe.Sauce; return true;
+                case CakeState.Rolled: step = CakeStationAction.Wrap; return true;
+                default: return false;
+            }
         }
         internal void RegisterPoint(CakeStationPoint point) { if (!_points.Contains(point)) { _points.Add(point); } }
         internal void UnregisterPoint(CakeStationPoint point) => _points.Remove(point);

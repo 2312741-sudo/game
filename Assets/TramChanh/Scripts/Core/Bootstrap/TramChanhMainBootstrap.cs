@@ -286,16 +286,19 @@ namespace TramChanh.App
             { HideStallEquipment(anchors, id); }
 
             SetUpStreetAnimals();
-            foreach (TeaRackController rack in DrinkStation.GetComponentsInChildren<TeaRackController>(true))
+            var racks = new List<TeaRackController>(DrinkStation.GetComponentsInChildren<TeaRackController>(true));
+            // Copies are made before any rack is initialized, so they start with empty slots and stock their own bags.
+            if (_teaRackStoolPrefab != null && racks.Count > 0) { racks.AddRange(ArrangeRackRow(racks[0])); }
+            for (int i = 0; i < racks.Count; i++)
             {
+                TeaRackController rack = racks[i];
                 rack.Initialize(Tickets, _ids, _events, Shelf);
                 if (_teaRackStoolPrefab != null)
                 {
                     // The rack's origin is its base; the stool stands on the floor right under it.
                     Vector3 under = rack.transform.position;
                     GameObject stool = Instantiate(_teaRackStoolPrefab, new Vector3(under.x, Environment.transform.position.y, under.z), rack.transform.rotation, _runtime.transform);
-                    stool.name = "TeaRackStool";
-                    ArrangeCrateRow(rack.transform);
+                    stool.name = i == 0 ? "TeaRackStool" : "TeaRackStool_" + (i + 1);
                 }
             }
             foreach (ReadyCounterPoint ready in DrinkStation.GetComponentsInChildren<ReadyCounterPoint>(true)) { ready.Initialize(Shelf, _events); }
@@ -725,10 +728,10 @@ namespace TramChanh.App
         private const float CrateRowSpacing = 0.6f;
 
         /// <summary>
-        /// Lines the street's decorative tea crates up beside the working tea rack, each on its own plastic stool,
-        /// so the stall shows one tidy row of crates behind the counter.
+        /// The row of crates behind the counter is all working tea racks: every decorative street crate is replaced by a copy
+        /// of the working rack at the next spot of the row (the decorative ones looked different and could not be used).
         /// </summary>
-        private void ArrangeCrateRow(Transform rack)
+        private List<TeaRackController> ArrangeRackRow(TeaRackController rack)
         {
             var crates = new List<Transform>();
             foreach (Transform t in Environment.GetComponentsInChildren<Transform>(true))
@@ -736,14 +739,17 @@ namespace TramChanh.App
                 if (t.name.StartsWith("PF_PlasticCrate_Street_")) { crates.Add(t); }
             }
             crates.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
-            Vector3 origin = rack.position;
+            var copies = new List<TeaRackController>();
+            Vector3 origin = rack.transform.position;
             for (int i = 0; i < crates.Count; i++)
             {
+                crates[i].gameObject.SetActive(false);
                 Vector3 spot = origin + Environment.transform.right * (CrateRowSpacing * (i + 1));
-                crates[i].SetPositionAndRotation(spot, rack.rotation);
-                var stool = Instantiate(_teaRackStoolPrefab, new Vector3(spot.x, Environment.transform.position.y, spot.z), rack.rotation, _runtime.transform);
-                stool.name = "CrateStool_" + (i + 1);
+                TeaRackController copy = Instantiate(rack, spot, rack.transform.rotation, rack.transform.parent);
+                copy.name = rack.name + "_" + (i + 2);
+                copies.Add(copy);
             }
+            return copies;
         }
 
         /// <summary>
